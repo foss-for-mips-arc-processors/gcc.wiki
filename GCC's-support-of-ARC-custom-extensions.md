@@ -1,4 +1,4 @@
-# GCC's support of ARC custom extensions
+# GCC's support for ARC custom extensions
 
 ##Using a global asm helper file containing the definition of the custom instructions:
 
