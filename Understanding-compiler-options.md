@@ -23,5 +23,41 @@ To avoid being drown by the amount of option available, I use for my day-to-day 
 
 * _-frename-registers_ Attempt to avoid false dependencies in scheduled code by making use of registers left over after register allocation. This optimization most benefits processors with lots of registers. Depending on the debug information format adopted by the target, however, it can make debugging impossible, since variables no longer stay in a “home register”. Enabled by default with _-funroll-loops_ and _-fpeel-loops_.
 
-# Links
-* [Tree SSA](http://www.linux.org.uk/~ajh/gcc/gccsummit-2003-proceedings.pdf)
+* _-fira-loop-pressure_ Use IRA to evaluate register pressure in loops for decisions to move loop invariants. This option usually results in generation of faster and smaller code on machines with large register files (>= 32 registers), but it can slow the compiler down.
+
+* _-fsched-pressure_ Enable register pressure sensitive insn scheduling before register allocation. This only makes sense when scheduling before register allocation is enabled, i.e. with _-fschedule-insns_. Usage of this option can improve the generated code and decrease its size by preventing register pressure increase above the number of available hard registers and subsequent spills in register allocation. 
+
+* _-f(no-)regmove_ Attempt to reassign register numbers in move instructions and as operands of other simple instructions in order to maximize the amount of register tying. This is especially helpful on machines with two-operand instructions. Disabling this optimization may result in faster code.
+
+## Processor-Specific Optimizations
+
+The GCC' ARC specific backend switches can be used to improve the code size or code speed. We need always to use the ARC switches that enables usage of the hardware extensions (such as _-mdiv-rem). An overview of those options may be found [here] (option_matrix). Additionally, I use the next switches to enable better handling of LD/ST operations:
+
+* _-mindexed-loads_ Enable the use of indexed loads.  This can be problematic because some optimizers will then assume that indexed stores exist, which is not the case.
+
+* _-mauto-modify-reg_ Enable the use of pre/post modify with register displacement.
+
+## GCC optimizations for Code Size
+If code size is our target, beside the GCC's -Os option, may make sense to use it in conjunction with following command-line options:
+
+* _-mcode-density_  
+* _-fsection-anchors_
+* _-fno-branch-count-reg_
+* _-fira-loop-pressure_
+* _-fira-region=all_
+* _-fno-sched-spec-insn-heuristic_
+* _-fno-move-loop-invariants_
+* _-fno-tree-dominator-opts_
+* _-ftree-vectorize_
+* _-fno-cse-follow-jumps_
+* _-fno-jump-tables_
+
+I would advice to compile a program with -O2 and -Os and compare runtime performance and memory footprint. It may be that the code is as fast as compiled with -O2 but smaller due to -Os option.
+
+## GCC optimization for speed.
+If the cycle count is our target, the best is to start with -O2 option then with -O3 and for each compiler optimization level to combine one or more of the suggested GCC's command-line options. Finally, gather and compare runtime performance and size for each command-line combination. I suggest to plot these numbers on a 2-D graph, where an ax will depict the cycle count, and the other will depict the size. Hence, we can choose the best combination size/speed for a given problem.
+
+If one wants to try a large number of option combinations, then an automatic scripting process is required. One of those tools that searches through more than 1.3 zillion gcc option combination is [Acovea](http://stderr.org/doc/acovea/html/acoveaga.html). Acovea is using genetic algorithms to search for the best option combination for a given program. However, one can make an script that uses only the suggested gcc options to search for the best combination by exhaustively generating (most) of the option combinations.
+
+## Using _optimize_ attribute
+In GNU C, you declare certain things about functions called in your program which help the compiler optimize function calls and check your code more carefully. In the case when we want a certain function/kernel not to change its speed/size characteristics, we can use the _optimize_ function attribute. The _optimize_ attribute is used to specify that a function is to be compiled with different optimization options than specified on the command line. Arguments can either be numbers or strings. Numbers are assumed to be an optimization level. Strings that begin with O are assumed to be an optimization option, while other options are assumed to be used with a -f prefix.
