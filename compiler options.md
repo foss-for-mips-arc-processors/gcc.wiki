@@ -61,7 +61,7 @@ If one wants to try a large number of option combinations, then an automatic scr
 ## Using _optimize_ attribute
 In GNU C, you declare certain things about functions called in your program which help the compiler optimize function calls and check your code more carefully. In the case when we want a certain function/kernel not to change its speed/size characteristics, we can use the _optimize_ function attribute. The _optimize_ attribute is used to specify that a function is to be compiled with different optimization options than specified on the command line. Arguments can either be numbers or strings. Numbers are assumed to be an optimization level. Strings that begin with O are assumed to be an optimization option, while other options are assumed to be used with a -f prefix.
 
-## Options turned on by default by GCC driver; ARC specific
+## Default GCC driver options and parameters; ARC specific
 
 ### Optimizations
 Optimizations       | O0 | O1 | Os | O2 | O3
