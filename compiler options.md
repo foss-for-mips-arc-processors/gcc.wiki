@@ -1,6 +1,6 @@
+# Understanding compiler options
 There are cases when using solely the -Ox options will not bring the desired performance (either size or speed) for a compiled function/application. In these cases we need to understand where is the program's bottle neck and if it can be solved either by passing various options to the compiler or by code source modifications. In this section, we look into compiler's command-line options and how they can help us in achieving better results. 
 
-# General considerations
 ## Architecture-Independent Optimizations
 
 The first step in optimizing your code is by tempering with architecture-independent optimizations. Almost each GCC's pass (i.e., optimization) can be turned on or off or steer using parameters. These optimizations are denoted by the following notation -fxxxx, where _xxxx_ is the GCC pass that is turned on. To turn off a gcc pass, we need to pass -fno-_xxxx_ to the compiler. The same observation holds for other types of optimizations such as the architecture-dependent ones. For more information about GCC options, please check the [GCC manual.](https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Option-Summary.html#Option-Summary). It this desired to understand and know how those options works to properly use them.
@@ -40,7 +40,6 @@ The GCC' ARC specific backend switches can be used to improve the code size or c
 ## GCC optimizations for Code Size
 If code size is our target, beside the GCC's -Os option, may make sense to use it in conjunction with following command-line options:
 
-* _-mcode-density_  
 * _-fsection-anchors_
 * _-fno-branch-count-reg_
 * _-fira-loop-pressure_
@@ -61,3 +60,32 @@ If one wants to try a large number of option combinations, then an automatic scr
 
 ## Using _optimize_ attribute
 In GNU C, you declare certain things about functions called in your program which help the compiler optimize function calls and check your code more carefully. In the case when we want a certain function/kernel not to change its speed/size characteristics, we can use the _optimize_ function attribute. The _optimize_ attribute is used to specify that a function is to be compiled with different optimization options than specified on the command line. Arguments can either be numbers or strings. Numbers are assumed to be an optimization level. Strings that begin with O are assumed to be an optimization option, while other options are assumed to be used with a -f prefix.
+
+## Options turned on by default by GCC driver; ARC specific
+
+### Optimizations
+Optimizations       | O0 | O1 | Os | O2 | O3
+--------------------|----|----|----|----|-------------------------
+fomit-frame-pointer |    | On | On | On | On
+fschedule-insns     |    | On | On | On | On
+fschedule-insns2    |    | On | On | On | On
+mearly-cbranchsi    | On | On | On | On | On
+mbbit-peephole      | On | On | On | On | On
+mcase-vector-pcrel  |    |    | On |    | 
+mcompact-casesi     |    |    | On |    | 
+
+### Parameters
+Parameter               | Value
+------------------------|---------
+simultaneous-prefetches | 4
+prefetch-latency        | 4
+l1-cache-line-size      | 64
+
+### ARC hardware variation
+CPU    | mpy | barrel-shifter | norm | swap | atomic | mpy16 | code-density | divrem | ll64
+-------|-----|----------------|------|------|--------|-------|--------------|--------|---------
+ARC600 | N.A.| On             | Off  | Off  | N.A.   | N.A.  | N.A.         | N.A.   | N.A.
+ARC601 | N.A.| Off            | Off  | Off  | N.A.   | N.A.  | N.A.         | N.A.   | N.A. 
+ARC700 | On  | On             | On   | Off  | Off    | N.A.  | N.A.         | N.A.   | N.A. 
+ARC EM | On  | On             | Off  | Off  | Off    | On    | Off          | Off    | N.A. 
+ARC HS | On  | On             | On   | On   | On     | On    | On           | On     | On 
