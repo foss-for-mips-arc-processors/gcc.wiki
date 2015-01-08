@@ -1,11 +1,11 @@
 # Understanding compiler options
-There are cases when using solely the -Ox options will not bring the desired performance (either size or speed) for a compiled function/application. In these cases we need to understand where is the program's bottle neck and if it can be solved either by passing various options to the compiler or by code source modifications. In this section, we look into compiler's command-line options and how they can help us in achieving better results. 
+There are cases when using solely the -Ox options will not bring the desired optimization (either size or speed) for a compiled function/application. In these cases we need to understand where is the program's bottleneck and if it can be solved either by passing various options to the compiler or by source code modifications. In this section, we look into compiler's command-line options and how they can help us in achieving better results. 
 
 ## Architecture-Independent Optimizations
 
-The first step in optimizing your code is by tempering with architecture-independent optimizations. Almost each GCC's pass (i.e., optimization) can be turned on or off or steer using parameters. These optimizations are denoted by the following notation -fxxxx, where _xxxx_ is the GCC pass that is turned on. To turn off a gcc pass, we need to pass -fno-_xxxx_ to the compiler. The same observation holds for other types of optimizations such as the architecture-dependent ones. For more information about GCC options, please check the [GCC manual.](https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Option-Summary.html#Option-Summary). It this desired to understand and know how those options works to properly use them.
+The first step in optimizing your code is by experimenting with architecture-independent optimizations. Almost any GCC pass (i.e., optimization) can be turned on or off or steered using parameters. These optimizations are denoted by the notation -fxxxx, where _xxxx_ is the GCC pass that is turned on. To turn off a gcc pass, we need to pass -fno-_xxxx_ to the compiler. The same observation holds for other types of optimizations such as the architecture-specific ones. For more information about GCC options, please check the [GCC manual.](https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Option-Summary.html#Option-Summary). It is highly desirable to know and understand how these options work in order to properly use them.
 
-To avoid being drown by the amount of option available, I use for my day-to-day source code exploration the following tree related options (either on or off):
+To avoid being overwhelmed by the sheer amount of options available, I use for my day-to-day source code exploration the following tree related options (either on or off):
 
 * _-ftree-loop-ivcanon_ Create a canonical counter for number of iterations in loops for which determining number of iterations requires complicated analysis. Later optimizations then may determine the number easily. Useful especially in connection with unrolling. 
 
@@ -31,14 +31,14 @@ To avoid being drown by the amount of option available, I use for my day-to-day 
 
 ## Processor-Specific Optimizations
 
-The GCC' ARC specific backend switches can be used to improve the code size or code speed. We need always to use the ARC switches that enables usage of the hardware extensions (such as _-mdiv-rem). An overview of those options may be found [here] (option_matrix). Additionally, I use the next switches to enable better handling of LD/ST operations:
+ARC GCC specific backend switches can be used to improve the code size or code speed. We need always to use the ARC switches that enables usage of the hardware extensions (such as _-mdiv-rem). An overview of those options may be found [here] (option_matrix). Additionally, I use the next switches to enable better handling of LD/ST operations:
 
 * _-mindexed-loads_ Enable the use of indexed loads.  This can be problematic because some optimizers will then assume that indexed stores exist, which is not the case.
 
 * _-mauto-modify-reg_ Enable the use of pre/post modify with register displacement.
 
 ## GCC optimizations for Code Size
-If code size is our target, beside the GCC's -Os option, may make sense to use it in conjunction with following command-line options:
+If code size is our target, beside the GCC's -Os option, it may make sense to use it in conjunction with following command-line options:
 
 * _-fsection-anchors_
 * _-fno-branch-count-reg_
@@ -51,10 +51,10 @@ If code size is our target, beside the GCC's -Os option, may make sense to use i
 * _-fno-cse-follow-jumps_
 * _-fno-jump-tables_
 
-I would advice to compile a program with -O2 and -Os and compare runtime performance and memory footprint. It may be that the code is as fast as compiled with -O2 but smaller due to -Os option.
+I would advise compiling a program with -O2 and -Os and comparing runtime performance and memory footprint. It may be that the code is as fast as compiled with -O2 but smaller due to -Os option.
 
 ## GCC optimization for speed.
-If the cycle count is our target, the best is to start with -O2 option then with -O3 and for each compiler optimization level to combine one or more of the suggested GCC's command-line options. Finally, gather and compare runtime performance and size for each command-line combination. I suggest to plot these numbers on a 2-D graph, where an ax will depict the cycle count, and the other will depict the size. Hence, we can choose the best combination size/speed for a given problem.
+If the cycle count is our target, the best is to start with -O2 option then with -O3 and for each compiler optimization level to combine one or more of the suggested GCC command-line options. Finally, gather and compare runtime performance and size for each command-line combination. I suggest to plot these numbers on a 2-D graph, where one axis will represent the cycle count, and the other will represent the size. Hence, we can choose the best combination size/speed for a given problem.
 
 If one wants to try a large number of option combinations, then an automatic scripting process is required. One of those tools that searches through more than 1.3 zillion gcc option combination is [Acovea](http://stderr.org/doc/acovea/html/acoveaga.html). Acovea is using genetic algorithms to search for the best option combination for a given program. However, one can make an script that uses only the suggested gcc options to search for the best combination by exhaustively generating (most) of the option combinations.
 
