@@ -25,26 +25,26 @@ ARCv2EM Core Versions  |		       |		|			|			   |			     |	     |	  |	 |	  |
 ARCv2HS Core Versions  |		       |		|			|			   |			     |	     |	  |	 |	  |
                        |                       |Version 0       |-core0                 | Not supported            | -core0                  |       |    |      |      X |      HS 1.0 (Initial version)
                        |                       |Version 1       |-core1                 | N.A.			   |			     |	     |	  |	 |	  |
-Shift ISA Extension    |hift_option	       |		|			|			   |			     |	     |	  |	 |	  |
-                       |                       |Option 1        |-Xsa (-Xshift_assist)  | N.A.                     | -Xsa (-Xshift_assist)   |       |    |   X	 |	  |
-                       |                       |Option 2        |-Xbs (-Xbarrel_shifter)| -mbarrel-shifter         | -Xbs (-Xbarrel_shifter) |X      |X   |   X	 |	  |
-                       |                       |Option 3        |-Xsa -Xbs              | -mbarrel-shifter         | -Xsa -Xbs               |       |    |   X  |        |Default To get the option 3, you
-Code Density Extension |ode_density_option     |                |-Xcd (-Xcode_density ) | -mcode-density           | -Xcd (-Xcode_density )  |       |    |   X  |        |Default Also -Xcode_density1, -X
-Bitscan ISA Extension  |itscan_option          |                |-Xnorm                 | -mnorm                   | -Xnorm                  |X      |X   |   X  |        |Default Also -Xbitscan on av2em
-SWAP ISA Extension     |wap_option             |                |-Xswap                 | -mswap                   | -Xswap                  |X      |X   |   X  |        |Default
-DIV_REM ISA option     |iv_rem_option          |                |-Xdiv_rem              | -mdiv-rem                | -Xdiv_rem               |       |    |   X  |      X |      radix2 is default for EM
-Multiply ISA Option    |py_option              |                |                       | -mmpy-option={0-9}       |                         |       |    |   X	 |	  |
-                       |lh1                    |Option 1        |-Xmpy16                | -mmpy-option=1/-mmpy16   | -Xmpy16                 |X      |    |   X	 |	  |
-                       |lh2                    |Option 2        |-Xmpy                  | -mmpy-option=2/-mmpy     | -Xmpy                   |       |X   |   X  |      X |      -Xmpy16 is implied by -X
-                       |, wlh1, wlh2, wlh3, wlh|MPY cycles      |-Xmpy_cycles=1,2,3,4,5 | -mmpy-option={3-6}       | -Xmpy_cycles=1,2,3,4,5  |       |X   |   X  |        |      -Xmpy is implied if spec
-                       |lh7                    |Option 7        |-Xmac                  | -mmpy-option=7           |                         |       |    |      |      X |      -Xmac implies -Xmpy and
-                       |lh8                    |Option 8        |-Xmacd                 | -mmpy-option=8           |                         |       |    |      |      X |      -Xmacd implies -Xmac
-                       |lh9                    |Option 9        |-Xqmpyh                | -mmpy-option=9           |                         |       |    |      |      X |      -Xqmpyh implies -Xmacd
+Shift ISA Extension    |shift_option	      |		|			|			   |			     |	     |	  |	 |	  |
+                       |                       |Option 1        |-Xsa (-Xshift_assist)  | N.A.                     | -Xsa (-Xshift_assist)   |       |    |  	 |	  |
+                       |                       |Option 2        |-Xbs (-Xbarrel_shifter)| N.A.         | -Xbs (-Xbarrel_shifter) |      |   |  	 |	  |
+                       |                       |Option 3        |-Xsa -Xbs              | -mbarrel-shifter         | -Xsa -Xbs               |X      |X   |   X  |X       |Default for ARC600, ARC700, ARC HS and ARC EM
+Code Density Extension |code_density_option     |                |-Xcd (-Xcode_density ) | -mcode-density           | -Xcd (-Xcode_density )  |       |    |   X  |  X      |Default for HS, EM
+Bitscan ISA Extension  |bitscan_option          |                |-Xnorm                 | -mnorm                   | -Xnorm                  |X      |X   |   X  | X      |Default for HS
+SWAP ISA Extension     |swap_option             |                |-Xswap                 | -mswap                   | -Xswap                  |X      |X   |   X  | X      |Default for HS
+DIV_REM ISA option     |div_rem_option          |                |-Xdiv_rem              | -mdiv-rem                | -Xdiv_rem               |       |    |   X  |      X |      radix2 is default for EM and HS
+Multiply ISA Option    |mpy_option              |                |                       | -mmpy-option={0-9}       |                         |       |    |   X	 |	  |
+                       |wlh1                    |Option 1        |-Xmpy16                | -mmpy-option=1/-mmpy16   | -Xmpy16                 |X      |    |   X	 |	  |
+                       |wlh2                    |Option 2        |-Xmpy                  | -mmpy-option=2/-mmpy     | -Xmpy                   |       |X   |   X  |      X |      -Xmpy16 is implied by -X
+                       |wlh1, wlh2, wlh3, wlh|MPY cycles      |-Xmpy_cycles=1,2,3,4,5 | -mmpy-option={3-6}       | -Xmpy_cycles=1,2,3,4,5  |       |X   |   X  |        |      -Xmpy is implied if spec
+                       |wlh7                    |Option 7        |-Xmac                  | -mmpy-option=7           |                         |       |    |      |      X |      -Xmac implies -Xmpy and
+                       |wlh8                    |Option 8        |-Xmacd                 | -mmpy-option=8           |                         |       |    |      |      X |      -Xmacd implies -Xmac
+                       |wlh9                    |Option 9        |-Xqmpyh                | -mmpy-option=9           |                         |       |    |      |      X |      -Xqmpyh implies -Xmacd
                        |                       |A600 MPY        |-Xmult32               |                          | -Xmult32                |X	     |	  |	 |	  |
                        |                       |A600 MPY cycles |-Xmult32_cycles=N      | -mulcost={1,2,3,4,5}     | -Xmult32_cycles=N       |X      |    |   X  |        |      -Xmult32 is implied if s
-64-bit Load and Store  |l64                    |                |-Xll64                 |  -mll64                  | -Xll64                  |       |    |      |      X |      LDD/STD
+64-bit Load and Store  |ll64                    |                |-Xll64                 |  -mll64                  | -Xll64                  |       |    |      |      X |      LDD/STD
 Unaligned Memory access|                       |                |-XUnaligned            | N.A.                     | -XUnaligned             |       |    |      |      X |      Unaligned memory accesse
-Atomic Option          |tomic_option           |                |-Xatomic               |  -matomic                | -Xatomic                |       |    |      |        |Default
+Atomic Option          |atomic_option           |                |-Xatomic               |  -matomic                | -Xatomic                |       |    |      |        |Default
 Extended Arithmetic Ins|                       |                |-Xea                   | -mEA                     | -Xea                    |X      |X	  |	 |	  |
 Xlib MetaWare Opt      |		       |		|			|			   |			     |	     |	  |	 |	  |
                        |                       |ARC600          |-Xlib                  | N.A                      | -Xlib                   |X      |    |      |        |      Expansion: -Xmult32 -Xno
@@ -55,40 +55,40 @@ Xlib MetaWare Opt      |		       |		|			|			   |			     |	     |	  |	 |	  |
 Endianness	       |		       |		|			|			   |			     |	     |	  |	 |	  |
                        |                       |Big             |-HB                    | -mbig-endian             | N/A                     |X      |X   |   X  |      X |      MDB reads endianess from
                        |                       |Little          |-HL                    | -mlittle-endian          | N/A                     |X      |X   |   X  |      X |
-PC Width               |c_size                 |                |-Hpc_width=16,20,24,28,| N.A.                     | -pc_width=16,20,24,28,32|X      |X   |   X  |        |      for HS, fixed pc_width=3
-Loop Counter Width     |pc_size                |                |-Hlpc_width=0,8,12,16,2| N.A.                     | -lpc_width=8,12,16,20,24|X      |X   |   X  |        |      for HS, fixed lpc_width=
-Address size           |ddr_size               |                |N/A                    | N.A.                     | -addr_size=16,20,24,32  |       |    |   X  |        |      for HS, fixed addr_size=
-Number of Interrupts   |umber_of_interrupts    |                |N/A                    | N.A.                     | -interrupts=1..240      |X      |X   |   X  |      X |      For 600,700 only 8,16,24
-Interrupt Vector Base  |nvbase_preset          |                |N/A                    | N.A.                     | -interrupt_base=addr    |X      |X   |   X  |      X |
+PC Width               |pc_size                 |                |-Hpc_width=16,20,24,28,| N.A.                     | -pc_width=16,20,24,28,32|X      |X   |   X  |        |      for HS, fixed pc_width=3
+Loop Counter Width     |lpc_size                |                |-Hlpc_width=0,8,12,16,2| N.A.                     | -lpc_width=8,12,16,20,24|X      |X   |   X  |        |      for HS, fixed lpc_width=
+Address size           |addr_size               |                |N/A                    | N.A.                     | -addr_size=16,20,24,32  |       |    |   X  |        |      for HS, fixed addr_size=
+Number of Interrupts   |number_of_interrupts    |                |N/A                    | N.A.                     | -interrupts=1..240      |X      |X   |   X  |      X |      For 600,700 only 8,16,24
+Interrupt Vector Base  |invbase_preset          |                |N/A                    | N.A.                     | -interrupt_base=addr    |X      |X   |   X  |      X |
 fast Interrupts        |irq_option             |                |N/A                    | N.A.                     | -firq                   |       |    |   X  |      X |
-External Interrupts    |xternal_interrupts     |                |N/A                    | N.A.                     | -ext_interrupts=1..240  |       |    |   X  |      X |
-Number of priority leve|umber_of_levels        |                |N/A                    | N.A.                     | -interrupt_priorities=1.|.16    |    |   X  |      X |
-Number of Registers    |gf_num_regs            |                |                       |                          |                         |       |    |   X	 |	  |
-                       |                       |              16|                       |0N.A.                     | N/A                     |X      |X   |   X  |      X |      MDB reads -rf16 info fro
+External Interrupts    |external_interrupts     |                |N/A                    | N.A.                     | -ext_interrupts=1..240  |       |    |   X  |      X |
+Number of priority leve|number_of_levels        |                |N/A                    | N.A.                     | -interrupt_priorities=1.|.16    |    |   X  |      X |
+Number of Registers    |ngf_num_regs            |                |                       |                          |                         |       |    |   X	 |	  |
+                       |                       |              16|                       |N.A.                     | N/A                     |X      |X   |   X  |      X |      MDB reads -rf16 info fro
                        |                       |              32|Default                | Default                  | N/A                     |X      |X   |   X  |      X |      MCC assumes 32 registers
-Number of Register Bank|gf_num_banks           |                |                       | N.A.                     | -rgf_num_banks=1,2,3,4  |       |    |   X  |      X |      EM - 2 register banks, H
-Number of banked regist|gf_banked_regs         |                |-Hrgf_banked_regs=N    | N.A.                     | -rgf_banked_regs=4,8,16,|32     |    |   X  |        |      For HS it is 32 (or 16 w
-Actionpoints           |um_actionpoints	       |		|			|			   |			     |	     |	  |	 |	  |
+Number of Register Bank|ngf_num_banks           |                |                       | N.A.                     | -rgf_num_banks=1,2,3,4  |       |    |   X  |      X |      EM - 2 register banks, H
+Number of banked regist|ngf_banked_regs         |                |-Hrgf_banked_regs=N    | N.A.                     | -rgf_banked_regs=4,8,16,|32     |    |   X  |        |      For HS it is 32 (or 16 w
+Actionpoints           |num_actionpoints	       |		|			|			   |			     |	     |	  |	 |	  |
 Timer 0                |                       |                |-Xtimer0               | N.A.                     | -Xtimer0                |X      |X   |   X  |      X |
 Timer 1                |                       |                |-Xtimer1               | N.A.                     | -Xtimer1                |X      |X   |   X  |      X |
-DCCM Size              |ccm_size               |                |N/A                    | N.A.                     | -dccm_size=size         |X      |X   |   X  |      X |      User linker map file to
-DCCM Base Address      |ccm_base               |                |N/A                    | N.A.                     | -dccm_base=addr         |X      |X   |   X  |      X |
-ICCM Size              |ccm0_size              |                |N/A                    | N.A.                     | -iccm_size=size, -iccm0_|X      |X   |   X  |      X |
-                       |ccm1_size              |                |                       |                          | -iccm1_size=size	     |	     |	  |	 |	  |
-ICCM Base Address      |ccm0_base              |                |N/A                    | N.A.                     | -iccm_base=addr, -iccm0_|X      |X   |   X  |      X |
-                       |ccm1_base              |                |                       |                          | -iccm1_base=addr	     |	     |	  |	 |	  |
+DCCM Size              |dccm_size               |                |N/A                    | N.A.                     | -dccm_size=size         |X      |X   |   X  |      X |      User linker map file to
+DCCM Base Address      |dccm_base               |                |N/A                    | N.A.                     | -dccm_base=addr         |X      |X   |   X  |      X |
+ICCM Size              |iccm0_size              |                |N/A                    | N.A.                     | -iccm_size=size, -iccm0_|X      |X   |   X  |      X |
+                       |iccm1_size              |                |                       |                          | -iccm1_size=size	     |	     |	  |	 |	  |
+ICCM Base Address      |iccm0_base              |                |N/A                    | N.A.                     | -iccm_base=addr, -iccm0_|X      |X   |   X  |      X |
+                       |iccm1_base              |                |                       |                          | -iccm1_base=addr	     |	     |	  |	 |	  |
 Data Cache             |                       |                |N/A                    |                          | -dcache=csz,lsz,w,attrib|X      |X   |   X  |      X |
-                       |c_size                 |                |                       |-param l1-cache-size      | csz is 512 to 32k       |       |    |      |        |      csz=cache size
-                       |c_bsize                |                |                       |-param l1-cache-line-size | elsz is 8,16,32,64,128,2|56     |    |      |        |       lsz=line size
+                       |dc_size                 |                |                       |-param l1-cache-size      | csz is 512 to 32k       |       |    |      |        |      csz=cache size
+                       |dc_bsize                |                |                       |-param l1-cache-line-size | elsz is 8,16,32,64,128,2|56     |    |      |        |       lsz=line size
                        |c_ways                 |                |                       | N.A.                     | w is 1,2,4              |       |    |      |        |      w=ways
                        |                       |                |                       |                          | attrib is a or o        |       |    |      |        |      attrib is optional,rando
 Instruction Cache      |                       |                |N/A                    | N.A.                     | -icache=csz,lsz,w,attrib|X      |X   |   X  |      X |      Same format as -dcache
-                       |c_size                 |                |                       | N.A.                     | csz is 512 to 32k       |       |    |      |        |      csz=cache size
-                       |c_bsize                |                |                       | N.A.                     | lsz is 8,16,32,64,128,25|6      |    |      |        |      lsz=line size
-                       |c_ways                 |                |                       | N.A.                     | w is 1,2,4              |       |    |      |        |      w=ways
+                       |ic_size                 |                |                       | N.A.                     | csz is 512 to 32k       |       |    |      |        |      csz=cache size
+                       |ic_bsize                |                |                       | N.A.                     | lsz is 8,16,32,64,128,25|6      |    |      |        |      lsz=line size
+                       |ic_ways                 |                |                       | N.A.                     | w is 1,2,4              |       |    |      |        |      w=ways
                        |                       |                |                       |                          | attrib is a or o        |       |    |      |        |      attrib is optional,rando
-Instruction Fetch Queue|fqueue_size            |                |                       |                          |                         |       |    |   X  |      X |
-                       |fqueue_burst_size      |                |                       |                          |                         |       |    |   X  |      X |
+Instruction Fetch Queue|ifqueue_size            |                |                       |                          |                         |       |    |   X  |      X |
+                       |ifqueue_burst_size      |                |                       |                          |                         |       |    |   X  |      X |
 DSP Dual 16x16 MAC     |                       |                |-Xxmac_d16             |                          | -Xxmac_d16              |X      |X   |      |        |      Adds instructions MULDW,
 DSP 24x24 MAC          |                       |                |-Xxmac_24              |                          | -Xxmac_24               |X      |X   |      |        |      Adds instructions MULT,
 DSP 32x16 MPY          |                       |                |-Xmul32x16             | -mmul32x16               | -Xmul32x16              |X      |X   |      |        |      Adds Instructions MULULW
