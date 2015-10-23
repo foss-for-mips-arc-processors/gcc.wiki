@@ -61,6 +61,6 @@ Using the inline assembly can prove difficult if one is using complex instructio
 
 References:
 
-* GNU assembler manual:  Arc Machine Directives [Link](http://sourceware.org/binutils/docs-2.20/as/ARC-Directives.htm)
+* GNU assembler manual:  Arc Machine Directives [Link](http://sourceware.org/binutils/docs-2.20/as/ARC-Directives.html)
 
 * GCC –Inline assembly –Howto [Link](http://www.ibiblio.org/gferg/ldp/GCC-Inline-Assembly-HOWTO.html)
