@@ -7,7 +7,7 @@ Welcome to the ARC gcc wiki. This side provides various information for how to u
 
 # Moving from MWDT compiler to GCC compiler
 
-* [MWDT Vs. GCC option matrix](option_matrix)
+* [MWDT Vs. GCC option matrix](option-matrix)
 
 # Improving GCC output
 
