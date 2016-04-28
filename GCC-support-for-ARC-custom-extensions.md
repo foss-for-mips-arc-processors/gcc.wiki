@@ -26,7 +26,7 @@
  
 ##Using only defines at the C source level:
 
-* Define a macro to build a two operand custom instruction:
+* In a header file, define a macro to build a two operand custom instruction:
 
    ```C
    #define intrinsic_2OP(NAME, MOP, SOP)                        \
@@ -34,18 +34,23 @@
           #SOP ",SUFFIX_NONE, SYNTAX_2OP\n\t"
    ```
 
-* Define a macro for the custom instruction:
+* Now instantiate the extension instruction only once:
+
+   ```C
+   __asm__ (intrinsic_2OP ("chk_pkt", 0x07, 0x01));
+   ```
+
+* Define a macro for the custom instruction to be used in C sources:
 
    ```C
    #define chk_pkt(src) ({long __dst;                                \
-	      __asm__ ( intrinsic_2OP("chk_pkt", 0x07, 0x01)         \
-                        "chk_pkt %0, %1\n\t"                         \
+	      __asm__ ("chk_pkt %0, %1\n\t"                          \
 		         : "=r" (__dst)                              \
 		         : "r" (src));                               \
               __dst;})
    ```
 
-* Use the custom instruction:
+* Use the custom instruction in C-sources:
 
 	result = chk_pkt(deltachk);
 		 
