@@ -58,6 +58,7 @@
 
 	arc-elf32-gcc –O1 foo.c
  
+
 For reference the header file for the above example looks like this:
 
 ```C
