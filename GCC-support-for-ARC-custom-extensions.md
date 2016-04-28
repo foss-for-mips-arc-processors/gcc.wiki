@@ -79,7 +79,7 @@ __asm__ (intrinsic_2OP ("chk_pkt", 0x07, 0x01));
 #endif /* _EXT_INSTRUCTIONS_H_ */
 ```
 
-N.B. We can generate a no operation instruction using the SYNTAX_2OP. The idea is to use the **OP 0,u6** variant of the opcode for this task:
+N.B. We can generate a "no-operand" instruction using the SYNTAX_2OP. The idea is to use the **OP 0,u6** variant of the opcode for this task:
 
 ```C
 __asm__ (intrinsic_2OP ("chk_pkt_nop", 0x07, 0x01));
