@@ -31,7 +31,7 @@ To avoid being overwhelmed by the sheer amount of options available, I use for m
 
 ## Processor-Specific Optimizations
 
-ARC GCC specific backend switches can be used to improve the code size or code speed. We need always to use the ARC switches that enables usage of the hardware extensions (such as _-mdiv-rem). An overview of those options may be found [here] (option_matrix). Additionally, I use the next switches to enable better handling of LD/ST operations:
+ARC GCC specific backend switches can be used to improve the code size or code speed. We need always to use the ARC switches that enables usage of the hardware extensions (such as -mdiv-rem). An overview of those options can be found in ARC's gcc manual or by invoking gcc with --help=target. Additionally, I use the next switches to enable better handling of LD/ST operations:
 
 * _-mindexed-loads_ Enable the use of indexed loads.  This can be problematic because some optimizers will then assume that indexed stores exist, which is not the case.
 
