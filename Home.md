@@ -2,6 +2,7 @@ Welcome to the ARC gcc wiki. This side provides various information for how to u
 
 # ARC specific tech discussion
 
+* [Extension instructions what are they]
 * [Support for ARC custom extensions](GCC-support-for-ARC-custom-extensions)
 * [Impact of 64 bit integral operation on GCC toolchain](64_bit_operations)
 
