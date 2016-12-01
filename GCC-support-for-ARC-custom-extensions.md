@@ -1,5 +1,87 @@
 # GCC's support for ARC custom extensions
 
+The ARC extension instructions are supported by GNU toolchain by the GNU assembler. These extension instructions
+are not macros; the assembler creates encodings for use of these instructions according to the specification by the user. To use them at the C-level, we need to make use of inline assembly facility provided by GNU compiler.
+
+## Using inline functions.
+* In a header file, define a macro to build a two operand custom instruction:
+
+```C
+   #define intrinsic_2OP(NAME, MOP, SOP)                        \
+	  ".extInstruction " NAME "," #MOP ","                  \
+          #SOP ",SUFFIX_NONE, SYNTAX_2OP\n\t"
+```
+
+* Now instantiate the extension instruction only once:
+
+```C
+   asm (intrinsic_2OP ("chk_pkt", 0x07, 0x01));
+```
+
+* Create an inline function:
+
+```C
+__extension__ static __inline int32_t __attribute__ ((__always_inline__))
+__chk_pkt (int32_t __a)
+{
+  int32_t __dst;
+  __asm__ ("chk_pkt %0, %1\n\t"
+             : "=r" (__dst)
+             : "rCal" (__a));
+  return __dst;
+}
+
+```
+
+* Example:
+
+```C
+#include <stdint.h>
+
+#define intrinsic_2OP(NAME, MOP, SOP)				\
+  ".extInstruction " NAME "," #MOP ","				\
+  #SOP ",SUFFIX_NONE, SYNTAX_2OP\n\t"
+
+asm (intrinsic_2OP ("chk_pkt", 0x07, 0x01));
+
+__extension__ static __inline int32_t __attribute__ ((__always_inline__))
+__chk_pkt (int32_t __a)
+{
+  int32_t __dst;
+  __asm__ ("chk_pkt %0, %1\n\t"
+             : "=r" (__dst)
+             : "rCal" (__a));
+  return __dst;
+}
+
+int foo (void)
+{
+
+  return __chk_pkt (10);
+}
+```
+
+Assembler results:
+
+```asm
+        .file   "t03.c"
+        .cpu HS
+        .extInstruction chk_pkt,0x07,0x01,SUFFIX_NONE, SYNTAX_2OP
+        
+        .section        .text
+        .align 4
+        .global foo
+        .type   foo, @function
+foo:
+# 13 "t03.c" 1
+        chk_pkt r0, 10
+        
+# 0 "" 2
+        j_s [blink]
+        .size   foo, .-foo
+        .ident  "GCC: (ARCompact/ARCv2 ISA elf32 toolchain arc-2016.09-rc1-2-gb04a7b5) 6.2.1 20160824"
+```
+
 ##Using a global asm helper file containing the definition of the custom instructions:
 
 * Define the new assembly instruction in the global assembly helper file (e.g., mycustom.s):  
@@ -12,7 +94,7 @@
    #define chk_pkt(src)  ({ long __dst_;                                   \
       __asm__ ( "chk_pkt  %0, %1\n\t"                                      \
                     :"=r" (__dst_)                                         \
-                    : "r" (src));                                          \
+                    : "rCal" (src));                                          \
       __dst_;})
     ```
 
@@ -46,7 +128,7 @@
    #define chk_pkt(src) ({long __dst;                                \
 	      __asm__ ("chk_pkt %0, %1\n\t"                          \
 		         : "=r" (__dst)                              \
-		         : "r" (src));                               \
+		         : "rCal" (src));                               \
               __dst;})
    ```
 
@@ -73,7 +155,7 @@ __asm__ (intrinsic_2OP ("chk_pkt", 0x07, 0x01));
 #define chk_pkt(src) ({long __dst;                         \
         __asm__ ("chk_pkt %0, %1\n\t"                      \
 	        : "=r" (__dst)                             \
-	        : "r" (src));                              \
+	        : "rCal" (src));                              \
          __dst;})
 
 #endif /* _EXT_INSTRUCTIONS_H_ */
