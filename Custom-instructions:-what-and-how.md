@@ -97,3 +97,30 @@ insn2  b,limm
 ```
 
 N.B. The encoding of insn2 uses the SYNTAX_3OP format (i.e., Major 0x07 and SubOpcode1: 0x00-0x2E, 0x30-0x3F)
+
+## Example 3
+```asm
+        .extInstruction insn1, 7, 0x21, SUFFIX_NONE, SYNTAX_3OP
+        .extInstruction insn2, 7, 0x21, SUFFIX_NONE, SYNTAX_2OP
+        .extInstruction insn3, 7, 0x21, SUFFIX_NONE, SYNTAX_1OP
+        .extInstruction insn4, 7, 0x21, SUFFIX_NONE, SYNTAX_NOP
+
+start:
+        insn1   r0,r1,r2
+        insn2   r0,r1
+        insn3   r1
+        insn4
+```
+
+will result in the following encodings:
+
+```asm
+Disassembly of section .text:
+
+0x0000 <start>:
+   0:   3921 0080               insn1   r0,r1,r2
+   4:   382f 0061               insn2   r0,r1
+   8:   392f 407f               insn3   r1
+   c:   396f 403f               insn4
+
+```
