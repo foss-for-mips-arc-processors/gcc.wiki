@@ -56,7 +56,7 @@ The one operand instructions are having the following syntax format:
 - op<.f> u6
 - op<.f> limm
 
-The no-operand instructions are actually using op.<f> u6 one-operand instruction syntax, with u6 set to zero.
+The no-operand instructions are actually using op<.f> u6 one-operand instruction syntax, with u6 set to zero.
 
 On top of the formal syntax choices, we have also syntax class modifiers:
 
