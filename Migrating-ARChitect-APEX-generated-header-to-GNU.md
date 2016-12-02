@@ -130,8 +130,8 @@ The list of clobber registers can be ignored as the compiler does not handle the
 Aux_register (0xfffff800, "auxreg0");
 Aux_register (0xfffff801, "auxreg1");
 
-intrinsic_3OP ("insn1", 7, 5));
-intrinsic_2OP ("insn2", 7, 1));
+intrinsic_3OP ("insn1", 7, 5);
+intrinsic_2OP ("insn2", 7, 1);
 
 __extension__ static __inline int32_t __attribute__ ((__always_inline__))
 insn1 (int32_t __a, int32_t __b)
