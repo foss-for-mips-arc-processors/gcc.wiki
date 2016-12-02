@@ -140,7 +140,7 @@ insn1 (int32_t __a, int32_t __b)
   __asm__ ("insn1 %0, %1, %2\n\t"
 	   : "=r" (__dst)
 	   : "r" (__a), "rCal" (__b)
-	   : "r32", "r33", "r34", "r35");
+	   : "r32", "r33", "r34", "r35", "memory");
   return __dst;
 }
 
@@ -151,7 +151,7 @@ insn2 (int32_t __a)
   __asm__ ("insn2 %0, %1\n\t"
 	   : "=r" (__dst)
 	   : "rCal" (__a)
-	   : "r32", "r33", "r34", "r35");
+	   : "r32", "r33", "r34", "r35","memory");
   return __dst;
 }
 
