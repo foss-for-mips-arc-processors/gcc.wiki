@@ -87,7 +87,7 @@ ADD/MPYD	| N 	| N 	| N 	| N 	| N 	| N  	| Y 	| N
 MAC	 	| N 	| N 	| N 	| N 	| N 	| N 	| N     | N
 MACD	 	| N 	| N 	| N 	| N 	| N 	| N 	| N     | Y
 
-## Impact on calling convention
+## Impact on calling convention (deprecated)
 ### Named Arguments
 Due to the fact that the new 64-bit instructions are working on even-odd register pair, the best is to pass the 64-bit arguments already in such register pair whenever is possible. As a side effect, we may have “holes” (i.e. register that are not used to pass the arguments). For example:
 
