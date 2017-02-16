@@ -97,3 +97,8 @@ __jli.func:     b       func    ; 2
 ```
 
 The initialization of the jli_base is again done by the crt0. However, in the case of RAM/ROM patching, one may want to overwrite the initial value with a new value based on the location of a patched JLI table. N.B. the RAM/ROM patching approach may require special startup and/or linker scripts which are not provided.
+
+
+## Discussion about MWDT/GNU compatibility
+
+In general the GNU jli implementation is compatible with MWDT implementation, except for the code that invokes the MetaWare runtime initialization code that sets the JLI_BASE register to address the JLI table is. GNU additionally introduces the _jli\_fixed_ attribute to closely mimic the MWDT JLI\_FIXED pragma.
