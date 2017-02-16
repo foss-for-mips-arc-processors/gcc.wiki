@@ -101,4 +101,4 @@ The initialization of the jli_base is again done by the crt0. However, in the ca
 
 ## Discussion about MWDT/GNU compatibility
 
-In general the GNU jli implementation is compatible with MWDT implementation, except for the code that invokes the MetaWare runtime initialization code that sets the JLI_BASE register to address the JLI table is. GNU additionally introduces the _jli\_fixed_ attribute to closely mimic the MWDT JLI\_FIXED pragma.
+In general the GNU jli implementation is compatible with MWDT implementation, except for the code that invokes the MetaWare runtime initialization code that sets the JLI_BASE register to address the JLI table is. GNU additionally introduces the _jli\_fixed_ attribute to closely mimic the MWDT jli\_call\_fixed pragma.
