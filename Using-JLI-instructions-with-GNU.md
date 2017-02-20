@@ -1,10 +1,10 @@
-# Using JLI instructions with GNU
+# Using JLI Instructions with GNU
 
-The ARCv2 ISA provides the JLI instruction, which is two-byte instructions that can be used to reduce code size for an application. To make use of it, we provide two new function attributes _jli\_always_ and _jli\_fixed_ which will force the compiler to call the indicated function using a jli_s instruction. The compiler also generates the entries in the JLI table for the case when we use _jli\_always_ attribute. In the case of _jli\_fixed_ the compiler assumes a fixed position of the function into JLI table. Thus, the user needs to provide an assembly file with the JLI table for the final link. This is usefully when we want to have a table in ROM and a second table in the RAM memory.
+The ARCv2 ISA provides the JLI instruction, which is two-byte instructions that can be used to reduce code size for an application. To make use of it, we provide two new function attributes _jli\_always_ and _jli\_fixed_ which will force the compiler to call the indicated function using a jli_s instruction. The compiler also generates the entries in the JLI table for the case when we use _jli\_always_ attribute. In the case of _jli\_fixed_ the compiler assumes a fixed position of the function into JLI table. Thus, the user needs to provide an assembly file with the JLI table for the final link. This is useful when we want to have a table in ROM and a second table in the RAM memory.
 
 The jli instruction usage can be also forced without the need to annotate the source code via _-mjli-always_ command.
 
-## Optimizing code using JLI Calls on functions
+## Optimizing Code using JLI Calls on Functions
 
 The usual way of using jli calls is to use the attribute _jli\_always_ with a function. For example:
 
@@ -43,7 +43,7 @@ main:
         j_s [blink]
 ```
 
-As we can see the call to func is done via the jli_s instruction, while the other calls are done using regular _bl_ instruction. If we want all calls to non-local functions to be done using jli instructions we can use _-mjli-always_ compiler option. However, we need to be carefully in using this option as the JLI table can hold only 1024 entries. The compiler cannot efficiently check the number of entries as it only has a limited view over the whole application. In this case the GNU tool takes care of generating the JLI table, patching the jli\_s instruction with the correct entry number corresponding to the called function, and the initialization of the jli_base auxiliary register.
+As we can see the call to func is done via the jli_s instruction, while the other calls are done using regular _bl_ instruction. If we want all calls to non-local functions to be done using jli instructions we can use _-mjli-always_ compiler option. However, we need to be careful in using this option as the JLI table can hold only 1024 entries. The compiler cannot efficiently check the number of entries as it only has a limited view over the whole application. In this case the GNU tool takes care of generating the JLI table, patching the jli\_s instruction with the correct entry number corresponding to the called function, and the initialization of the jli_base auxiliary register.
 
 A special way to use the jli instruction is for ROM patching. Because with the jli instruction function calls are made
 indirectly through the JLI table, the JLI table entries can be changed to invoke alternative functions without affecting the executable code. Thus, in this case the location of each function called via jli instruction must be fixed and known at compile time. To achieve this, we have introduced a new _jli\_fixed_ function attribute which accept a numerical parameter to specify the function call entry in the JLI table. This attribute is GNU specific.
@@ -99,6 +99,6 @@ __jli.func:     b       func    ; 2
 The initialization of the jli_base is again done by the crt0. However, in the case of RAM/ROM patching, one may want to overwrite the initial value with a new value based on the location of a patched JLI table. N.B. the RAM/ROM patching approach may require special startup and/or linker scripts which are not provided.
 
 
-## Discussion about MWDT/GNU compatibility
+## Discussion about MWDT/GNU Compatibility
 
 In general the GNU jli implementation is compatible with MWDT implementation, except for the code that invokes the MetaWare runtime initialization code that sets the JLI_BASE register to address the JLI table. GNU additionally introduces the _jli\_fixed_ attribute to closely mimic the MWDT jli\_call\_fixed pragma.
