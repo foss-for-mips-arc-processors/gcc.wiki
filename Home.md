@@ -14,4 +14,4 @@ Welcome to the ARC gcc wiki. This side provides various information for how to u
 
 # Improving GCC output
 
-* [Understanding compiler options](compiler_options)
+* [Understanding compiler options](Understanding-compiler-options)
