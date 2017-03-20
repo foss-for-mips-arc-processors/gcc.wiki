@@ -1,10 +1,12 @@
-Sanitizer functionality has been enabled for ARC. (Not yet released feature)
+Sanitizers functionality has been enabled for ARC. (Not yet released feature)
+
+Please notice that support for the sanitizers is limited for Linux, when running with upcoming glibc (GNU C Library) port.
 
 ARC supports the following sanitizers: 
- - Address sanitizer,
- - Memory sanitize,
- - Undefined behavior sanitizer,
- - Leak sanitizer.
+ - Address,
+ - Memory,
+ - Undefined behavior and
+ - Leak sanitizers.
 
 >AddressSanitizer is a fast memory error detector. It consists of a compiler instrumentation module and a run-time library. The tool can detect the following types of bugs:
 > - Out-of-bounds accesses to heap, stack and globals
