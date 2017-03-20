@@ -1,6 +1,6 @@
 Sanitizer functionality has been enabled for ARC. (Not yet released feature)
 
-ARC supporters the following sanitizers: 
+ARC supports the following sanitizers: 
  - Address sanitizer,
  - Memory sanitize,
  - Undefined behavior sanitizer,
