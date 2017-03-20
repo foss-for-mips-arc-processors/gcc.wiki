@@ -1,8 +1,39 @@
-Sanitizer functionality has been enabled for ARC. (Not yet release feature)
+Sanitizer functionality has been enabled for ARC. (Not yet released feature)
 
-"AddressSanitizer (or ASan) is a programming tool that detects memory corruption bugs such as buffer overflows or accesses to a dangling pointer (use-after-free). AddressSanitizer is based on compiler instrumentation and directly-mapped shadow memory. AddressSanitizer is currently implemented in Clang (starting from version 3.1[1]) and GCC (starting from version 4.8[2]). On average, the instrumentation increases processing time by about 73% and memory usage by 340%."
+ARC supporters the following sanitizers: 
+ - Address sanitizer,
+ - Memory sanitize,
+ - Undefined behavior sanitizer,
+ - Leak sanitizer.
 
-# Examples:
+>AddressSanitizer is a fast memory error detector. It consists of a compiler instrumentation module and a run-time library. The tool can detect the following types of bugs:
+> - Out-of-bounds accesses to heap, stack and globals
+> - Use-after-free
+> - Use-after-return (runtime flag ASAN_OPTIONS=detect_stack_use_after_return=1)
+> - Use-after-scope (clang flag -fsanitize-address-use-after-scope)
+> - Double-free, invalid free
+> - Memory leaks (experimental)
+>
+>Typical slowdown introduced by AddressSanitizer is 2x.
+
+>MemorySanitizer is a detector of uninitialized reads. It consists of a compiler instrumentation module and a run-time library.
+>Typical slowdown introduced by MemorySanitizer is 3x.
+
+>UndefinedBehaviorSanitizer (UBSan) is a fast undefined behavior detector. UBSan modifies the program at compile-time to catch various kinds of undefined behavior during program execution, for example:
+>
+>Using misaligned or null pointer
+>Signed integer overflow
+>Conversion to, from, or between floating-point types which would overflow the destination
+>See the full list of available checks below.
+>
+>UBSan has an optional run-time library which provides better error reporting. The checks have small runtime cost and no impact on address space layout or ABI.
+
+>LeakSanitizer is a run-time memory leak detector. It can be combined with AddressSanitizer to get both memory error and leak detection, or used in a stand-alone mode. LSan adds almost no performance overhead until the very end of the process, at which point there is an extra leak detection phase.
+
+We included in this document a few example as reference to the use of the sanitizers.
+For a clearer view of how to use the sanitizers, or further examples, please refer to [Cland 5 documentation](https://clang.llvm.org/docs/).
+
+# Address Sanitizer Examples:
 
 ## Heap-use-after-free
     // To compile: clang++ -O -g -fsanitize=address heap-use-after-free.cc
@@ -119,3 +150,5 @@ Sanitizer functionality has been enabled for ARC. (Not yet release feature)
 
 # References:
 [Wikipedia (https://en.wikipedia.org/wiki/AddressSanitizer)](https://en.wikipedia.org/wiki/AddressSanitizer)
+
+[Clang 5 documentation (https://clang.llvm.org/docs)](https://clang.llvm.org/docs)
