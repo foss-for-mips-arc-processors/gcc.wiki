@@ -3,40 +3,40 @@ Synopsys Metaware Compiler | GNU ARC GCC compiler
 _abss		| _abss
 _abssh		| _abssh
 _adcs		| _adcs
-_add		|  Unsupported
-_add1		|  Unsupported
-_add1_f		|  Unsupported
-_add2		|  Unsupported
-_add2_f		|  Unsupported
-_add3		|  Unsupported
-_add3_f		|  Unsupported
-_add_f		|  Unsupported
+_add		|  Not planned
+_add1		|  Not planned
+_add1_f		|  Not planned
+_add2		|  Not planned
+_add2_f		|  Not planned
+_add3		|  Not planned
+_add3_f		|  Not planned
+_add_f		|  Not planned
 _adds		| _adds
-_adds_f		|  Unsupported
+_adds_f		|  Not planned
 _aex		|  Unsupported
-_and		|  Unsupported
-_and_f		|  Unsupported
-_asl		|  Unsupported
-_asl_f		|  Unsupported
+_and		|  Not planned
+_and_f		|  Not planned
+_asl		|  Not planned
+_asl_f		|  Not planned
 _aslacc		| _aslacc
 _asls		| _asls
-_asls_f		|  Unsupported
+_asls_f		|  Not planned
 _aslsacc	| _aslsacc
-_asr		|  Unsupported
-_asr_f		|  Unsupported
+_asr		|  Not planned
+_asr_f		|  Not planned
 _asrs		| _asrs
-_asrs_f		|  Unsupported
+_asrs_f		|  Not planned
 _asrsr		| _asrsr
-_asrsr_f	|  Unsupported
-_bclr		|  Unsupported
-_bclr_f		|  Unsupported
-_bmsk		|  Unsupported
-_bmsk_f		|  Unsupported
-_bset		|  Unsupported
-_bset_f		|  Unsupported
-_btst_f		|  Unsupported
-_bxor		|  Unsupported
-_bxor_f		|  Unsupported
+_asrsr_f	|  Not planned
+_bclr		|  Not planned
+_bclr_f		|  Not planned
+_bmsk		|  Not planned
+_bmsk_f		|  Not planned
+_bset		|  Not planned
+_bset_f		|  Not planned
+_btst_f		|  Not planned
+_bxor		|  Not planned
+_bxor_f		|  Not planned
 _cbflyhf0r	| _cbflyhf0r
 _cbflyhf1r	| _cbflyhf1r
 _cmacchfr	| _cmacchfr
@@ -76,8 +76,8 @@ _fls		|  Unsupported
 _getacc		| _getacc
 _kflag		| _kflag
 _lr		| _lr
-_lsr		|  Unsupported
-_lsr_f		|  Unsupported
+_lsr		|  Not planned
+_lsr_f		|  Not planned
 _mac		| _mac
 _macd		| _macd
 _macdf		| _macdf
@@ -93,19 +93,19 @@ _macwhkl	| _macwhkl
 _macwhkul	| _macwhkul
 _macwhl		| _macwhl
 _macwhul	| _macwhul
-_max_f		|  Unsupported
-_min_f		|  Unsupported
-_modif		|  Unsupported
-_mov_f		|  Unsupported
-_mpy		|  Unsupported
-_mpyd		|  Unsupported
+_max_f		|  Not planned
+_min_f		|  Not planned
+_modif		|  Not planned
+_mov_f		|  Not planned
+_mpy		|  Not planned
+_mpyd		|  Not planned
 _mpydf		| _mpydf
-_mpydu		|  Unsupported
+_mpydu		|  Not planned
 _mpyf		| _mpyf
 _mpyfr		| _mpyfr
-_mpym		|  Unsupported
-_mpymu		|  Unsupported
-_mpyu		|  Unsupported
+_mpym		|  Not planned
+_mpymu		|  Not planned
+_mpyu		|  Not planned
 _mpywhfl	| _mpywhfl
 _mpywhflr	| _mpywhflr
 _mpywhfm	| _mpywhfm
@@ -122,18 +122,18 @@ _msubwhflr	| _msubwhflr
 _msubwhfm	| _msubwhfm
 _msubwhfmr	| _msubwhfmr
 _negs		| _negs
-_negs_f		|  Unsupported
+_negs_f		|  Not planned
 _negsh		| _negsh
-_negsh_f	|  Unsupported
-_norm		|  Unsupported
-_norm_f		|  Unsupported
+_negsh_f	|  Not planned
+_norm		|  Not planned
+_norm_f		|  Not planned
 _normacc	| _normacc
-_normh		|  Unsupported
-_normh_f	|  Unsupported
-_normw		|  Unsupported
-_normw_f	|  Unsupported
-_or		|  Unsupported
-_or_f		|  Unsupported
+_normh		|  Not planned
+_normh_f	|  Not planned
+_normw		|  Not planned
+_normw_f	|  Not planned
+_or		|  Not planned
+_or_f		|  Not planned
 _qmach		| _qmach
 _qmachf		| _qmachf
 _qmachu		| _qmachu
@@ -141,29 +141,29 @@ _qmpyh		| _qmpyh
 _qmpyhf		| _qmpyhf
 _qmpyhu		| _qmpyhu
 _rndh		| _rndh
-_rndh_f		|  Unsupported
-_ror		|  Unsupported
-_ror_f		|  Unsupported
-_rrc		|  Unsupported
-_rrc_f		|  Unsupported
+_rndh_f		|  Not planned
+_ror		|  Not planned
+_ror_f		|  Not planned
+_rrc		|  Not planned
+_rrc_f		|  Not planned
 _satf		| _satf
 _sath		| _sath
-_sath_f		|  Unsupported
+_sath_f		|  Not planned
 _sbcs		| _sbcs
 _setacc		| _setacc
 _sqrt		| _sqrt
 _sqrtf		| _sqrtf
 _sr		| _sr
-_sub		|  Unsupported
-_sub1		|  Unsupported
-_sub1_f		|  Unsupported
-_sub2		|  Unsupported
-_sub2_f		|  Unsupported
-_sub3		|  Unsupported
-_sub3_f		|  Unsupported
-_sub_f		|  Unsupported
+_sub		|  Not planned
+_sub1		|  Not planned
+_sub1_f		|  Not planned
+_sub2		|  Not planned
+_sub2_f		|  Not planned
+_sub3		|  Not planned
+_sub3_f		|  Not planned
+_sub_f		|  Not planned
 _subs		| _subs
-_subs_f		|  Unsupported
+_subs_f		|  Not planned
 _trap		| _trap
 _vabs2h		| _vabs2h
 _vabss2h	| _vabss2h
@@ -234,4 +234,3 @@ _vsubs2		| _vsubs2
 _vsubs2h	| _vsubs2h
 _vsubs4h	| _vsubs4h
 _wevt		|  Unsupported
-
