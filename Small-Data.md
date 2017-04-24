@@ -17,8 +17,8 @@ The number of elements which we can fit in sdata section highly depends on the d
 To increase the access range for small data area, the compiler will use scaled addresses whenever it is possible. Thus, we can extend theoretically this range to [-1024,1020] for 32-bit data (e.g., _int_) if type aligned (i.e., 4-bytes). However, as we cannot be 100% sure we address only 32-bit/4-byte aligned data, we need to consider the worst case which is byte-aligned data. Thus, the effective range is [-256,255], with possibilities to access 16-bit aligned data (e.g., _short_) up to 510, and 32-bit aligned data (e.g., _int_ or _long long_) up to 1020. While the lower limit remains set to -256. This is because we set the linker script defined variable \_\_SDATA\_BEGIN\_\_ with an offset of 0x100. However, this rule can be overwritten by using a custom linker script.
 
 ## Controlling what goes into SDATA segment.
-### Automatic for global and static data
-Global and static data smaller than a given number in bytes can be placed into the sdata section. The number of bytes can be controlled via **-G<number>** option.
+### Automatic for global data
+Global data smaller than a given number in bytes can be placed into the sdata section. The number of bytes can be controlled via **-G<number>** option.
 
 For ARC, by default this number is set to 8 whenever we have double load/store operations available (i.e., ARC HS architecture), otherwise to 4.
 
@@ -46,3 +46,4 @@ int b __attribute__((section (".sbss")));
 ```
 
 Variables _a_ and _b_ will go into sdata/sbss sections without checking the data type size against the **-G<number>** value. Thus, we can always control which data is accesses via _gp_ register by setting **-G0** and using named sections to the desired ones.
+Using named section we can also place into sdata static data.
