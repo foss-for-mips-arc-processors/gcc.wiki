@@ -32,7 +32,7 @@ long long gD;
 ```
 
 Notable exceptions:
-* Volatile global and static data will not be placed into sdata section when **-mno-volatile-cache** option is used;
+* Volatile global data will not be placed into sdata section when **-mno-volatile-cache** option is used;
 * Strings and functions never end in small data area;
 * Weak variables as well not;
 * No constant will end in small data area as those one, we would like to place into ROM.
