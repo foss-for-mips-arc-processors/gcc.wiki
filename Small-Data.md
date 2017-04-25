@@ -1,5 +1,5 @@
 # Working with small data section
-DISCLAIMER: These notes not are available for ARC GCC releases older than and including 2017.03.
+DISCLAIMER: These notes are applicable to upcoming ARC GCC releases ONLY, starting with 2017.09 release.
 
 ## Small data available access range
 
