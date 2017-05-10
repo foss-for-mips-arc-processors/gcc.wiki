@@ -2,7 +2,7 @@ Welcome to the ARC gcc wiki. This side provides various information for how to u
 
 # ARC specific tech discussion
 
-* [Extension instructions what are they](Custom-instructions-what-and-how)
+* [Extension instructions: what are they](Custom-instructions-what-and-how)
 * [Support for ARC custom extensions](GCC-support-for-ARC-custom-extensions)
 * [Impact of 64 bit integral operation on GCC toolchain](64-bit-operations)
 * [Using JLI instructions with GNU](Using-JLI-instructions-with-GNU)
@@ -14,6 +14,7 @@ Welcome to the ARC gcc wiki. This side provides various information for how to u
 
 * [MWDT Vs. GCC option matrix](option-matrix)
 * [Migrating ARChitect APEX generated header to GNU](Migrating-ARChitect-APEX-generated-header-to-GNU)
+* [ARC GNU builtins Vs MWDT builtins](ARC-GNU-builtins-Vs-MWDT-builtins)
 
 # Improving GCC output
 
