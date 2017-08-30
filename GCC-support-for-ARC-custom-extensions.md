@@ -90,13 +90,13 @@ foo:
 		 
 * Define the inline assembly wrapper in a C-source file : 
 
-   ```C
+```C
    #define chk_pkt(src)  ({ long __dst_;                                   \
       __asm__ ( "chk_pkt  %0, %1\n\t"                                      \
                     :"=r" (__dst_)                                         \
-                    : "rCal" (src));                                          \
+                    : "rCal" (src));                                       \
       __dst_;})
-    ```
+```
 
 * Use the custom instruction:
 
