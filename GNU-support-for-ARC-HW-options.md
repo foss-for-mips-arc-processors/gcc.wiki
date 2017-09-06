@@ -4,7 +4,7 @@ HW Configuration Option | GCC support | How to
 ---|---|---
 addr_size | Only 32bits | via linker scripts.
 aps_feature | N.A.
-byte_order | Full support. | -EB/-LB
+byte_order | Full support. | -EB/-LE
 bitscan_option | Full support. | -mnorm
 br_bc_entries | N.A.
 br_pt_entries | N.A.
