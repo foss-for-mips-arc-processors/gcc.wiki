@@ -1,3 +1,5 @@
+# GNU support for ARC programming model configuration option
+
 HW Configuration Option | GCC support | How to
 ---|---|---
 addr_size | Only 32bits | via linker scripts.
