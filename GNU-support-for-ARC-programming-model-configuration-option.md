@@ -33,43 +33,44 @@ has_mmu | N.A.
 has_mpu | N.A.
 has_timer_0 | N.A.
 has_timer_1 | N.A.
-    bool has_pct;
-    bool has_rtt;
-    bool has_smart;
-    uint32_t intvbase_preset;
-    uint32_t lpc_size;
-    uint8_t mpu_num_regions;
-    uint8_t mpy_option;
-    uint32_t mmu_page_size_sel0;
-    uint32_t mmu_page_size_sel1;
-    uint32_t mmu_pae_enabled;
-    uint32_t ntlb_num_entries;
-    uint32_t num_actionpoints;
-    uint32_t number_of_interrupts;
-    uint32_t number_of_levels;
-    uint32_t pct_counters;
-    uint32_t pct_interrupt;
-    uint32_t pc_size;
-    uint32_t rgf_num_regs;
-    uint32_t rgf_banked_regs;
-    uint32_t rgf_num_banks;
-    bool rtc_option;
-    uint32_t rtt_feature_level;
-    bool stack_checking;
-    bool swap_option;
-    uint32_t smar_stack_entries;
-    uint32_t smart_implementation;
-    uint32_t stlb_num_entries;
-    uint32_t slc_size;
-    uint32_t slc_line_size;
-    uint32_t slc_ways;
-    uint32_t slc_tag_banks;
-    uint32_t slc_tram_delay;
-    uint32_t slc_dbank_width;
-    uint32_t slc_data_banks;
-    uint32_t slc_dram_delay;
-    bool slc_mem_bus_width;
-    uint32_t slc_ecc_option;
-    bool slc_data_halfcycle_steal;
-    bool slc_data_add_pre_pipeline;
-    bool uaux_option;
+has_pct | N.A.
+has_rtt | N.A.
+has_smart | N.A.
+intvbase_preset | N.A.
+lpc_size | Full support.
+mpu_num_regions | N.A.
+mpy_option | Full support.
+mmu_page_size_sel0 | N.A.
+mmu_page_size_sel1 | N.A.
+mmu_pae_enabled | N.A.
+ntlb_num_entries | N.A.
+num_actionpoints | N.A.
+number_of_interrupts | N.A.
+number_of_levels | N.A.
+pct_counters | N.A.
+pct_interrupt | N.A.
+pc_size | N.A., adjustable via linker scripts.
+rgf_num_regs | Full support.
+rgf_banked_regs | N.A.
+rgf_num_banks | N.A.
+rtc_option | N.A.
+rtt_feature_level | N.A.
+stack_checking | N.A.
+swap_option | Full support.
+smar_stack_entries | N.A.
+smart_implementation | N.A.
+stlb_num_entries | N.A.
+slc_size | Full support.
+slc_line_size | Full support.
+slc_ways | Full support.
+slc_tag_banks | N.A.
+slc_tram_delay | N.A.
+slc_dbank_width | N.A.
+slc_data_banks | N.A.
+slc_dram_delay | N.A.
+slc_mem_bus_width | N.A.
+slc_ecc_option | N.A.
+slc_data_halfcycle_steal | N.A.
+slc_data_add_pre_pipeline | N.A.
+uaux_option | N.A.
+
