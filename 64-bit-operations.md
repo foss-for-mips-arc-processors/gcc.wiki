@@ -57,26 +57,41 @@ long long foo (long long a, int b, int c)
   return a;
 }
 ```
+* Using `ADD/MPY`
+```asm
+mpym     r5,r3,r2
+mpy      r4,r3,r2
+add.f    r0,r0,r4
+adc      r1,r1,r5
+```
 
-Implementation	| Resulted Code (estimated)
-----------------|--------------------------
-ADD/MPY	        | mpym  r5,r3,r2
-		| mpy      r4,r3,r2
-		| add.f    r0,r0,r4
-		| adc       r1,r1,r5
-ADD/MPYD        | mpyd    r2,r3,r2
-		| add.f     r0,r2,r0
-		| adc        r1,r3,r1
-MAC	        | mov       ACCL,r0
-		| mov       ACCH,r1
-		| mac       r0,r2,r3
-		| mov       r1,ACCH
-MACD (option 8) | mov       ACCL,r0
-		| mov       ACCH,r1
-		| macd     r0,r2,r3
-MACD (option 9)	| vadd2   ACC,r0,0
-		| macd    r0,r2,r3
+* Using `ADD/MPYD`
+```asm
+mpyd    r2,r3,r2
+add.f   r0,r2,r0
+adc     r1,r3,r1
+```
 
+* Using `MAC`
+```asm
+mov       ACCL,r0
+mov       ACCH,r1
+mac       r0,r2,r3
+mov       r1,ACCH
+```
+
+* Using `MACD` (option 8)
+```asm
+mov       ACCL,r0
+mov       ACCH,r1
+macd      r0,r2,r3
+```
+
+* Using `MACD` (oprion 9)
+```asm
+vadd2   ACC,r0,0
+macd    r0,r2,r3
+```
 ### Implementation matrix used by GCC
 Due to the accumulator caveats, I propose the following implementation matrix for MAC ops:
 
@@ -87,20 +102,3 @@ ADD/MPYD	| N 	| N 	| N 	| N 	| N 	| N  	| Y 	| N
 MAC	 	| N 	| N 	| N 	| N 	| N 	| N 	| N     | N
 MACD	 	| N 	| N 	| N 	| N 	| N 	| N 	| N     | Y
 
-## Impact on calling convention (deprecated)
-### Named Arguments
-Due to the fact that the new 64-bit instructions are working on even-odd register pair, the best is to pass the 64-bit arguments already in such register pair whenever is possible. As a side effect, we may have “holes” (i.e. register that are not used to pass the arguments). For example:
-
-	void foo (int a, long long b);
-
-will use r0 to pass the a argument, and the r2r3 to pass the b argument. Hence, a “hole” is represented by register r1 that is not used. However, we can efficiently use this “hole” to pass other 32-bit registers to the function by packing the arguments. For example:
-
-	void bar (int a, long long b, int c);
-
-will use r0 to pass the a argument, r2r3 register pair to pass the b argument, and the r1 register (i.e., the “hole”) to pass the c argument.
-
-This modification makes an incompatible modification with the respect of older processors (i.e., ARC700). However, this is not an issue as we are not allowed to link HS binaries not even with EM binaries.
-We can choose at compile time if we want to pack the arguments or to keep the order of arguments.
-
-### Anonymous arguments
-FIXME!
