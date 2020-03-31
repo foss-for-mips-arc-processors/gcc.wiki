@@ -29,7 +29,7 @@ asr8      |  LOGIC       |           |              |
 asrl      |  LOGIC       |           |              |            
 asrs      |  LOGIC       |           |              |            
 asrsr     |  LOGIC       |           |              |            
-b         |  JUMP        |           | 1           1|           1
+b         |  JUMP        |         1 |             1|           1
 bbit0     |  JUMP        |           |              |            
 bbit1     |  JUMP        |           |              |            
 bclr      |  LOGIC       |           |              |            
@@ -195,7 +195,7 @@ swapel    |  LOGIC       |           |              |
 swapl     |  LOGIC       |           |              |            
 swi       |  CORE_CTRL   |           |              |            
 sync      |  CORE_CTRL   |           |              |            
-tst       |  COMPARE     |           | 1N.A.        |           1
+tst       |  COMPARE     |         1 |  N.A.        |           1
 tstl      |  COMPARE     | N.A.      |  N.A.        |           1
 umaxl     |  ARITH       |           |              |            
 uminl     |  ARITH       |           |              |            
@@ -203,5 +203,5 @@ wevt      |  ATOMIC      |           |              |
 wlfc      |  ATOMIC      |           |              |            
 xbfu      |  LOGIC       |           |              |            
 xbful     |  LOGIC       |           |              |            
-xor       |  LOGIC       |           | 1           1|           1
+xor       |  LOGIC       |         1 |             1|           1
 xorl      |  LOGIC       | N.A.      |             1|           1
