@@ -1,19 +1,19 @@
 Mnemonic  |  Type        | short     |  predicated  |normal      
 ----------|--------------|-----------|--------------|------------
-abs       |  ARITH       |           |              |            
-absl      |  ARITH       | N.A.      |              |            
+abs       |  ARITH       |         1 |         N.A. |           1
+absl      |  ARITH       | N.A.      |              |           1
 abss      |  ARITH       |           |              |            
 adc       |  ARITH       |           |              |           0
 adcl      |  ARITH       | N.A.      |              |           1
 adcs      |  ARITH       |           |              |            
 add       |  ARITH       |           |             1|           1
-add1      |  ARITH       |           | 1            |           1
+add1      |  ARITH       | 1         | 1            |           1
 add1l     |  ARITH       | N.A.      |              |           1
-add2      |  ARITH       |           | 1            |           1
+add2      |  ARITH       | 1         | 1            |           1
 add2l     |  ARITH       | N.A.      |              |           1
-add3      |  ARITH       |           | 1            |           1
+add3      |  ARITH       | 1         | 1            |           1
 add3l     |  ARITH       | N.A.      |              |           1
-addhl     |  ARITH       |           | 1            |           1
+addhl     |  ARITH       | 1         | 1            |           1
 addl      |  ARITH       | N.A.      |              |           1
 adds      |  ARITH       |           |              |            
 aex       |  CORE_CTRL   | N.A.      |              |            
@@ -21,12 +21,12 @@ aexl      |  CORE_CTRL   | N.A.      |              |
 and       |  LOGIC       |           |             1|           1
 andl      |  LOGIC       | N.A.      |              |           1
 asl       |  LOGIC       |           |             1|           1
-asll      |  LOGIC       |           |              |            
+asll      |  LOGIC       |           |             1|           1
 asls      |  LOGIC       |           |              |            
 asr       |  LOGIC       |           |             1|           1
 asr16     |  LOGIC       |           |              |            
 asr8      |  LOGIC       |           |              |            
-asrl      |  LOGIC       |           |              |            
+asrl      |  LOGIC       |           |             1|           1
 asrs      |  LOGIC       |           |              |            
 asrsr     |  LOGIC       |           |              |            
 b         |  JUMP        |         1 |             1|           1
@@ -35,9 +35,9 @@ bbit1     |  JUMP        |           |              |
 bclr      |  LOGIC       |           |              |            
 bclrl     |  LOGIC       |           |              |            
 bi        |  JUMP        |           |              |            
-bic       |  LOGIC       |           |              |            
-bicl      |  LOGIC       |           |              |            
-bih       |  LOGIC       |           |              |            
+bic       |  LOGIC       |         1 |              |           1
+bicl      |  LOGIC       | N.A.      |              |           1
+bih       |  JUMP        |           |              |            
 bl        |  JUMP        |           |              |           1
 bmsk      |  LOGIC       |           |              |            
 bmskl     |  LOGIC       | N.A.      |              |            
@@ -56,20 +56,20 @@ brlt      |  JUMP        |           |             0|           0
 brltl     |  JUMP        | N.A.      |             0|           1
 brne      |  JUMP        |           |             0|           0
 brnel     |  JUMP        | N.A.      |             0|           0
-bset      |  LOGIC       |           |              |            
-bsetl     |  LOGIC       |           |              |            
+bset      |  LOGIC       | N.A.      |              |           1
+bsetl     |  LOGIC       | N.A.      |              |           1
 btst      |  COMPARE     |           | 1            |           1
 btstl     |  COMPARE     |           |              |            
-bxor      |  LOGIC       |           |              |            
-bxorl     |  LOGIC       |           |              |            
+bxor      |  LOGIC       | N.A.      |              |           1
+bxorl     |  LOGIC       | N.A.      |              |           1
 clri      |  CORE_CTRL   |           |              |            
-cmp       |  COMPARE     |           |             0|           1
-cmpl      |  COMPARE     |           |              |            
+cmp       |  COMPARE     |         1 |             0|           1
+cmpl      |  COMPARE     | N.A.      |              |           1
 dbnz      |  JUMP        |           |              |            
-div       |  ARITH       |           |              |           1
-divf      |  ARITH       |           |              |            
+div       |  ARITH       | N.A.      |              |           1
+divf      |  ARITH       | N.A.      |              |            
 divl      |  ARITH       | N.A.      |              |           1
-divu      |  ARITH       |           |              |           1
+divu      |  ARITH       | N.A.      |              |           1
 divul     |  ARITH       | N.A.      |              |           1
 dmb       |  CORE_CTRL   |           |              |            
 dsync     |  CORE_CTRL   |           |              |            
@@ -82,38 +82,38 @@ ffsl      |  LOGIC       |           |              |
 flag      |  CORE_CTRL   |           |              |            
 fls       |  LOGIC       |           |              |            
 flsl      |  LOGIC       |           |              |            
-j         |  JUMP        |           |             0|           1
-jl        |  JUMP        |           |             0|           1
+j         |  JUMP        |         1 |             0|           1
+jl        |  JUMP        |         1 |             0|           1
 kflag     |  CORE_CTRL   |           |              |            
-ld        |  MOVE        |           |              |            
+ld        |  MOVE        |           |              |           1
 llock     |  ATOMIC      |           |              |            
 llockl    |  ATOMIC      |           |              |            
 lr        |  CORE_CTRL   | N.A.      |              |           1
-lrl       |  CORE_CTRL   |           |              |            
+lrl       |  CORE_CTRL   | N.A.      |              |            
 lsl16     |  LOGIC       |           |              |            
 lsl8      |  LOGIC       |           |              |            
 lsr       |  LOGIC       |           |             1|           1
 lsr16     |  LOGIC       |           |              |            
 lsr8      |  LOGIC       |           |              |            
-lsrl      |  LOGIC       |           |              |            
+lsrl      |  LOGIC       | N.A.      |              |           1
 lstl      |  LOGIC       |           |              |            
-max       |  ARITH       |           |              |           1
+max       |  ARITH       | N.A.      |              |           1
 maxl      |  ARITH       | N.A.      |              |           1
-min       |  ARITH       |           |              |           1
+min       |  ARITH       | N.A.      |              |           1
 minl      |  ARITH       | N.A.      |              |           1
 mov       |  MOVE        |           |              |           1
 movhl     |  MOVE        |           | 1            |           1
-movl      |  MOVE        |           |              |            
-mpy       |  ARITH       |           | 1            |           1
+movl      |  MOVE        |           |              |           1
+mpy       |  ARITH       |         1 | 1            |           1
 mpyl      |  ARITH       | N.A.      |              |           1
 mpymul    |  ARITH       | N.A.      |              |           1
-mpym      |  ARITH       |           |              |           1
+mpym      |  ARITH       | N.A.      |              |           1
 mpyml     |  ARITH       | N.A.      |              |           1
 mpymsul   |  ARITH       | N.A.      |              |           1
-mpymu     |  ARITH       |           |              |           1
-mpyu      |  ARITH       |           |              |           1
-mpyuw     |  ARITH       |           |              |           1
-mpyw      |  ARITH       |           |              |           1
+mpymu     |  ARITH       | N.A.      |              |           1
+mpyu      |  ARITH       |         1 |              |           1
+mpyuw     |  ARITH       |         1 |              |           1
+mpyw      |  ARITH       |         1 |              |           1
 mpywhfl   |  ARITH       |           |              |            
 mpywhflr  |  ARITH       |           |              |            
 mpywhfm   |  ARITH       |           |              |            
@@ -125,16 +125,16 @@ mpywhul   |  ARITH       |           |              |
 neg       |  ARITH       | N.A.      |              |           1
 negs      |  ARITH       |           |              |            
 negsh     |  ARITH       |           |              |            
-nop       |  CORE_CTRL   |           | 1N.A.        |N.A.        
+nop       |  CORE_CTRL   |         1 |  N.A.        |N.A.        
 norm      |  LOGIC       |           |              |            
 normh     |  LOGIC       |           |              |            
 norml     |  LOGIC       |           |              |            
-not       |  LOGIC       |           |              |            
-notl      |  LOGIC       |           |              |            
-or        |  LOGIC       |           |             1|           1
-orl       |  LOGIC       |           | 1            |           1
-rcmp      |  COMPARE     |           |              |            
-rcmpl     |  COMPARE     |           |              |            
+not       |  LOGIC       |        1  |              |           1
+notl      |  LOGIC       | N.A.      |              |           1
+or        |  LOGIC       |         1 |             1|           1
+orl       |  LOGIC       | N.A.      | 1            |           1
+rcmp      |  COMPARE     | N.A.      |              |           1
+rcmpl     |  COMPARE     | N.A.      |              |           1
 rem       |  ARITH       | N.A.      |              |           1
 reml      |  ARITH       | N.A.      |              |           1
 remu      |  ARITH       | N.A.      |              |           1
@@ -145,7 +145,7 @@ rol8      |  LOGIC       |           |              |
 ror       |  LOGIC       | N.A.      |             0|           1
 ror8      |  LOGIC       |           |              |            
 rrc       |  LOGIC       |           |              |            
-rsub      |  ARITH       |           |              |            
+rsub      |  ARITH       | N.A.      |              |           1
 rtie      |  CORE_CTRL   |           |              |            
 sbc       |  ARITH       |           |              |            
 sbcl      |  ARITH       | N.A.      |              |           1
@@ -181,11 +181,11 @@ sr        |  CORE_CTRL   |           |              |           1
 srl       |  CORE_CTRL   |           |              |            
 st        |  MOVE        |           |              |           1
 sub       |  ARITH       |           |             1|           1
-sub1      |  ARITH       |           | 1            |           1
+sub1      |  ARITH       | N.A.      | 1            |           1
 sub1l     |  ARITH       | N.A.      |              |           1
-sub2      |  ARITH       |           | 1            |           1
+sub2      |  ARITH       | N.A.      | 1            |           1
 sub2l     |  ARITH       | N.A.      |              |           1
-sub3      |  ARITH       |           | 1            |           1
+sub3      |  ARITH       | N.A.      | 1            |           1
 sub3l     |  ARITH       | N.A.      |              |           1
 subl      |  ARITH       |           |              |           1
 subs      |  ARITH       |           |              |            
@@ -197,8 +197,8 @@ swi       |  CORE_CTRL   |           |              |
 sync      |  CORE_CTRL   |           |              |            
 tst       |  COMPARE     |         1 |  N.A.        |           1
 tstl      |  COMPARE     | N.A.      |  N.A.        |           1
-umaxl     |  ARITH       |           |              |            
-uminl     |  ARITH       |           |              |            
+umaxl     |  ARITH       | N.A.      |              |            
+uminl     |  ARITH       | N.A.      |              |            
 wevt      |  ATOMIC      |           |              |            
 wlfc      |  ATOMIC      |           |              |            
 xbfu      |  LOGIC       |           |              |            
