@@ -27,3 +27,10 @@ q31     |  X   |   X   |  X   | DIVF |   X   |   X   |
 sat q31 | ADDS | SUBS  | MPYF |  X   | ASLS  | ASRS  |
 q63     |  X   |   X   |  X   |  X   |   X   |   X   |
 sat q63 | SATF |  SATF |  X   |  X   |   X   |   X   |
+
+## Smart builtins.
+
+Name  | rtl    | instruction |
+------|--------|-------------|
+abssh | ss_abs | ABSSH       |
+abss  | ss_abs | ABSS        |
