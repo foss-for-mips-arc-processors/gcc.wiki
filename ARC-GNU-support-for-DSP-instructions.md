@@ -22,7 +22,7 @@ For more, see [GNU GCC manual](https://gcc.gnu.org/onlinedocs/gcc/Fixed-Point.ht
 Mode    | plus | minus | mul  |  div | lshft | rshft | 
 --------|------|-------|------|------|-------|-------|
 q15     |  X   |   X   |  X   |  X   |   X   |   X   |
-sat q15 | VADDS2H | VSUBS2H | VMPY2HF |  X |   X   |   X   |
+sat q15 | VADDS2H | VSUBS2H | VMPY2HF |  X | VASLS2H | VASRS2H |
 q31     |  X   |   X   |  X   | DIVF |   X   |   X   |
 sat q31 | ADDS | SUBS  | MPYF |  X   | ASLS  | ASRS  |
 q63     |  X   |   X   |  X   |  X   |   X   |   X   |
