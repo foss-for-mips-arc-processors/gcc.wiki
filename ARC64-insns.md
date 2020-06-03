@@ -13,6 +13,14 @@ Scalled Register | LD    | ld.as Ra,[Rb + Ri]
 Pre-modify       | LD/ST | ld.a Ra,[Rb + s9]
 Post-modify      | LD/ST | ld.ab Ra,[Rb + s9]
 
+### Memory models
+
+Model  | Predicated call  | Binds locally | Symbol Ref | Register Ref
+-------|------------------|---------------|------------|---------------
+small  | bl/b             | bl/b          |  bl/b      |  jl/j
+medium | N.A.             | bl/b          |  bl/b      |  jl/j
+large  | N.A.             | bl/b          |  via jl/j  |  jl/j
+
 ## Conditional execution
 
 Conditional execution is supported for all the instructions marked so
