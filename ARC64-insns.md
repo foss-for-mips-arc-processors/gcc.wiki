@@ -17,9 +17,9 @@ Post-modify      | LD/ST | ld.ab Ra,[Rb + s9]
 
 Model  | Predicated call  | Binds locally | Symbol Ref | Register Ref
 -------|------------------|---------------|------------|---------------
-small  | bl/b             | bl/b          |  bl/b      |  jl/j
-medium | N.A.             | bl/b          |  bl/b      |  jl/j
-large  | N.A.             | bl/b          |  via jl/j  |  jl/j
+small  | bl/b jl/j        | bl/b          |  bl/b      |  jl/j
+medium | only via reg     | bl/b          |  bl/b      |  jl/j
+large  | only via reg     | bl/b          |  via jl/j  |  jl/j
 
 ## Conditional execution
 
