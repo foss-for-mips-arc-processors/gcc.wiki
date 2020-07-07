@@ -13,13 +13,22 @@ Scalled Register | LD    | ld.as Ra,[Rb + Ri]
 Pre-modify       | LD/ST | ld.a Ra,[Rb + s9]
 Post-modify      | LD/ST | ld.ab Ra,[Rb + s9]
 
-### Memory models
+### Memory models and call instructions
 
 Model  | Predicated call  | Binds locally | Symbol Ref | Register Ref
 -------|------------------|---------------|------------|---------------
 small  | bl/b jl/j        | bl/b          |  bl/b      |  jl/j
 medium | only via reg     | bl/b          |  bl/b      |  jl/j
 large  | only via reg     | bl/b          |  via jl/j  |  jl/j
+
+### Memory models and addresses types
+
+  Type  |   Small | Medium | Large
+--------|---------|--------|-------
+non-pic | pcl-rel | pc-rel | HI/LO 
+non-pic (weak) | HI/LO | HI/LO | HI/LO
+pic     | N.A.    | GOT32  | TBD
+pic (local) | N.A. | pc-rel | pc-rel
 
 ## Conditional execution
 
