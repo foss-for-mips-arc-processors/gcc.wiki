@@ -30,6 +30,16 @@ non-pic (weak) | HI/LO | HI/LO | HI/LO
 pic     | N.A.    | GOT32  | TBD
 pic (local) | N.A. | pc-rel | pc-rel
 
+### PIC addressing
+
+For a small/medium memory model (fpic) we use the signed 32-bit PC-rel offset to GOT table.
+
+```asm
+ld  reg,[pcl, @symb@gotpc] R_ARC_GOTPC32
+```
+
+where R_ARC_GOTPC32 is `ME (GOT + G + A - P)`
+
 ## Conditional execution
 
 Conditional execution is supported for all the instructions marked so
