@@ -25,8 +25,8 @@ large  | only via reg     | bl/b          |  via jl/j  |  jl/j
 
   Type  |   Small | Medium | Large
 --------|---------|--------|-------
-non-pic | pcl-rel | pc-rel | HI/LO 
-non-pic (weak) | HI/LO | HI/LO | HI/LO
+non-pic | LO32 | LO32 | HI/LO 
+non-pic (weak) | LO32 | LO32 | HI/LO
 pic     | N.A.    | GOT32  | TBD
 pic (local) | N.A. | pc-rel | pc-rel
 
