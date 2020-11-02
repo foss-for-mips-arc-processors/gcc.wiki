@@ -30,15 +30,77 @@ non-pic (weak) | HI/LO | HI/LO | HI/LO
 pic     | N.A.    | GOT32  | TBD
 pic (local) | N.A. | pc-rel | pc-rel
 
-### PIC addressing
+## PIC addressing
 
-For a small/medium memory model (fpic) we use the signed 32-bit PC-rel offset to GOT table.
+For a small/medium memory model (fpic), we use the signed 32-bit PC-rel offset to the symbol in GOT table.
 
 ```asm
 ld  reg,[pcl, @symb@gotpc] R_ARC_GOTPC32
 ```
 
 where R_ARC_GOTPC32 is `ME (GOT + G + A - P)`
+
+For a large memory model (fPIC), we have two proposals:
+
+1. Using `_GLOBAL_OFFSET_TABLE_` symbol as an anchor (upper 32bit), and an offset (lower 35bit) in GOT table to the symbol of interest.
+2. Using an anchor (upper 32bit) to the symbol in GOT table, and the offset (lower 32bit) from the symbol anchor to the GOT entry.
+
+### Using `_GLOBAL_OFFSET_TABLE_`
+
+The idea is to use the upper 32bit of the PC-relative offset to the address of the GOT table. Hence, this upper 32-bit offset it acts like a 4G page address. To have the full addressing within a page, we need another offest from the start of GOT page to the desired symbol.
+
+```
+    PAGE (_GLOBAL_OFFSET_TABLE_)
+    +------------------------------------+
+    | hi 32bit address | 000000000000000 |
+    +------------------+-----------------+
+                       |
+		       |    symbol @foo
+		       + -> +------------------+
+		            |   35bit offset   |
+			    +------------------+
+```
+
+Example:
+```asm
+addhl_s  gp,pcl,_GLOBAL_OFFSET_TABLE_@hi32gotpc # R_ARC_HI32_GOTPC
+ld.as    reg,[gp,@foo@gotoff] # R_ARC_SCALLED_GOTOFF
+```
+
+where:
+- **R_ARC_HI32_GOTPC** is `ME(((GOT_BEGIN & ~0xffffffff) - (P & ~0xffffffff)) >> 32)`
+- **R_ARC_SCALLED_GOTOFF** is `ME(UNSIGNED32((S + A - GOT + (GOT_BEGIN & 0xffffffff)) >> 3)`
+
+### Using GOT symbol page address
+This techinque is symilar with the above one, but the anchor is not anylonger the `GOT_BEGIN` address, but the symbol itself, and a displacement to where the symbol is. The displacement is guaranteed to fit within 32bit offset.
+
+Example:
+```asm
+addhl_s  gp,pcl,@foo@hi32gotpc # R_ARC_HI32_GOTPC
+ld       reg,[gp,@foo@gotoff]  # R_ARC_GOTDISP
+```
+
+where:
+- **R_ARC_HI32_GOTPC** is `ME(((GOT + G + A) & ~0xffffffff - (P & ~0xffffffff)) >> 32)`
+- **R_ARC_GOTDISP** is `ME(UNSIGNED32(S + A - GOT + ((GOT + G + A) & 0xffffffff)))`
+
+### Discussion 
+Using as an anchor `_GLOBAL_OFFSET_TABLE_` has an advantage when speaking about code-size, as once the page symbol is loaded, any other GOT symbol will be addressed using only the lower part. For example:
+
+```asm
+addhl_s  gp,pcl,_GLOBAL_OFFSET_TABLE_@hi32gotpc # R_ARC_HI32_GOTPC
+ld.as    reg,[gp,@foo@gotoff] # R_ARC_SCALLED_GOTOFF
+ld.as    reg,[gp,@bar@gotoff] # R_ARC_SCALLED_GOTOFF
+```
+
+Hower this tehnique only partailly address the entire 64bit data space. As oposite to the second one which has no such limitation. However, for any GOT address we need to have two instructions one which loads the symbol page address and the other one the displacement. For example:
+
+```asm
+addhl_s  gp,pcl,@foo@hi32gotpc # R_ARC_HI32_GOTPC
+ld       reg,[gp,@foo@gotoff]  # R_ARC_GOTDISP
+addhl_s  gp,pcl,@bar@hi32gotpc # R_ARC_HI32_GOTPC
+ld       reg,[gp,@bar@gotoff]  # R_ARC_GOTDISP
+```
 
 ## Conditional execution
 
