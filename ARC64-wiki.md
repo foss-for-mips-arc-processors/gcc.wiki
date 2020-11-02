@@ -64,7 +64,7 @@ The idea is to use the upper 32bit of the PC-relative offset to the address of t
 Example:
 ```asm
 addhl_s  gp,pcl,_GLOBAL_OFFSET_TABLE_@hi32gotpc # R_ARC_HI32_GOTPC
-ld.as    reg,[gp,@foo@gotoff] # R_ARC_SCALLED_GOTOFF
+ldl.as    reg,[gp,@foo@gotoff] # R_ARC_SCALLED_GOTOFF
 ```
 
 where:
@@ -77,7 +77,7 @@ This techinque is symilar with the above one, but the anchor is not anylonger th
 Example:
 ```asm
 addhl_s  gp,pcl,@foo@hi32gotpc # R_ARC_HI32_GOTPC
-ld       reg,[gp,@foo@gotoff]  # R_ARC_GOTDISP
+ldl      reg,[gp,@foo@gotoff]  # R_ARC_GOTDISP
 ```
 
 where:
@@ -89,17 +89,17 @@ Using as an anchor `_GLOBAL_OFFSET_TABLE_` has an advantage when speaking about 
 
 ```asm
 addhl_s  gp,pcl,_GLOBAL_OFFSET_TABLE_@hi32gotpc # R_ARC_HI32_GOTPC
-ld.as    reg,[gp,@foo@gotoff] # R_ARC_SCALLED_GOTOFF
-ld.as    reg,[gp,@bar@gotoff] # R_ARC_SCALLED_GOTOFF
+ldl.as   reg,[gp,@foo@gotoff] # R_ARC_SCALLED_GOTOFF
+ldl.as   reg,[gp,@bar@gotoff] # R_ARC_SCALLED_GOTOFF
 ```
 
 Hower this tehnique only partailly address the entire 64bit data space. As oposite to the second one which has no such limitation. However, for any GOT address we need to have two instructions one which loads the symbol page address and the other one the displacement. For example:
 
 ```asm
 addhl_s  gp,pcl,@foo@hi32gotpc # R_ARC_HI32_GOTPC
-ld       reg,[gp,@foo@gotoff]  # R_ARC_GOTDISP
+ldl      reg,[gp,@foo@gotoff]  # R_ARC_GOTDISP
 addhl_s  gp,pcl,@bar@hi32gotpc # R_ARC_HI32_GOTPC
-ld       reg,[gp,@bar@gotoff]  # R_ARC_GOTDISP
+ldl      reg,[gp,@bar@gotoff]  # R_ARC_GOTDISP
 ```
 
 ## Conditional execution
