@@ -82,7 +82,7 @@ Used configurations:
 | riscv32 | RISCV32imc | -Os -march=rv32imc -ffunction-sections -msave-restore -mabi=ilp32 |
 | arm | ARM M4 | -Os -mcpu=cortex-m4 -mthumb -ffunction-sections |
 
-Recomended way of profiling:
+Recommended way of profiling:
 
 ```
 ./build_all.py --builddir hs44 --arch arc --chip hs44 --board generic
@@ -97,4 +97,64 @@ Recomended way of profiling:
 ./build_all.py --builddir arm --arch arm --chip size-test-gcc --board generic
 ./benchmark_size.py  --builddir arm
 ```
+
+## EEMBC
+
+We use a limited set of [EEMBC](https://www.eembc.org/) benchmarks as follows:
+
+* empty
+* a2time01
+* aifftr01
+* aifirf01
+* aiifft01
+* basefp01
+* bitmnp01
+* cacheb01
+* canrdr01
+* idctrn01
+* iirflt01
+* matrix01
+* pntrch01
+* puwmod01
+* rspeed01
+* tblook01
+* ttsprk01
+* autcor00
+* cjpeg
+* conven00
+* djpeg
+* fbital00
+* fft00
+* ip_pktcheck
+* ip_reassembly
+* nat
+* ospfv2
+* rgbcmy01
+* rgbyiq01
+* rgbhpg01
+* routelookup
+* tcp
+* viterb00
+* qos
+
+The sources of those one can be found [here](git@gitsnps.internal.synopsys.com:arc_oss/arc-tests.git ) 
+
+Recommended way of profiling:
+
+RISCV:
+```
+make clean
+make size SIM=sim CPU=rv32imc ARC_PREFIX=riscv32-unknown-elf- 
+cat *.rep | grep -P "^\s+[0-9a-f]+\s+" > gcc-rv32imc-eembc.txt
+```
+
+ARC HS44:
+```
+make clean
+make size SIM=xcam CPU=hs4x
+cat *.rep | grep -P "^\s+[0-9a-f]+\s+" > gcc-hs44-eembc.txt
+```
+
+### Additional resources
+Lately EEMBC has released in the public space a number of benchmarks which can be found [here](https://github.com/eembc) 
 
