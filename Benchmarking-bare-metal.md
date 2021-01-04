@@ -68,3 +68,33 @@ Contact: http://www.sed.inf.u-szeged.hu/
 
 The license of the CSiBE framework can be found in License.txt.
 Open Source projects - under source directory - may have different license conditions. Each of them can be found under its container folder.
+
+## EMBENCH
+
+The EMBENCH benchmarks are designed to test the performance of deeply embedded systems. As such they assume the presence of no OS, minimal C library support and in particular no output stream. The Synopsys variant location is [[here]](https://github.com/foss-for-synopsys-dwc-arc-processors/embench-iot).
+
+Used configurations:
+
+| Configuration | CPU | Options |
+|---------------|-----|---------|
+| em   | ARC EM | -Os -mcpu=arcem -mdiv-rem -ffunction-sections |
+| hs44 | ARC HS44 | -Os -mcpu=hs4x -ffunction-sections |
+| riscv32 | RISCV32imc | -Os -march=rv32imc -ffunction-sections -msave-restore -mabi=ilp32 |
+| arm | ARM M4 | -Os -mcpu=cortex-m4 -mthumb -ffunction-sections |
+
+Recomended way of profiling:
+
+```
+./build_all.py --builddir hs44 --arch arc --chip hs44 --board generic
+./benchmark_size.py  --builddir hs44
+
+./build_all.py --builddir em --arch arc --chip em --board generic
+./benchmark_size.py  --builddir em
+
+./build_all.py --builddir rv32imc --arch riscv32 --chip test-size-gcc --board generic
+./benchmark_size.py  --builddir rv32imc
+
+./build_all.py --builddir arm --arch arm --chip size-test-gcc --board generic
+./benchmark_size.py  --builddir arm
+```
+
