@@ -231,4 +231,4 @@ For all performance runs, one needs:
 * the hostlink library (libhlt.a) for the specific processor
 * MDB
 * NSIM (for NCAM model)
-* A valid XCAM model
+* A valid [XCAM model](https://gitsnps.internal.synopsys.com/arc_oss/xmodels)
