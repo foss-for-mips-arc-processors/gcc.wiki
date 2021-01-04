@@ -160,7 +160,7 @@ Lately EEMBC has released in the public space a number of benchmarks which can b
 
 # Speed Benchmarks
 
-All benchmarks used for speed measurements are found [here](git@gitsnps.internal.synopsys.com:arc_oss/arc-tests.git)
+All benchmarks used for speed measurements are found [here](https://gitsnps.internal.synopsys.com/arc_oss/arc-tests)
 
 The next benchmarks are used for speed measurements
 
