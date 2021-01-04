@@ -1,4 +1,4 @@
-# Size benchmarks
+# Size Benchmarks
 
 ## CSiBE
 
@@ -137,7 +137,7 @@ We use a limited set of [EEMBC](https://www.eembc.org/) benchmarks as follows:
 * viterb00
 * qos
 
-The sources of those one can be found [here](git@gitsnps.internal.synopsys.com:arc_oss/arc-tests.git ) 
+The sources of those one can be found [here](git@gitsnps.internal.synopsys.com:arc_oss/arc-tests.git). 
 
 Recommended way of profiling:
 
@@ -158,3 +158,77 @@ cat *.rep | grep -P "^\s+[0-9a-f]+\s+" > gcc-hs44-eembc.txt
 ### Additional resources
 Lately EEMBC has released in the public space a number of benchmarks which can be found [here](https://github.com/eembc) 
 
+# Speed Benchmarks
+
+All benchmarks used for speed measurements are found [here](git@gitsnps.internal.synopsys.com:arc_oss/arc-tests.git)
+
+The next benchmarks are used for speed measurements
+
+| Benchmark | Platform | Licence |
+|-----------|----------|---------|
+| whetstone | XCAM     | free |
+| whetstoneDP | XCAM   | free |
+| searchgame | XCAM | free |
+| cachebench | XCAM | free |
+| median | XCAM | free |
+| qsort | XCAM | free |
+| rsort | XCAM | free |
+| towers | XCAM | free |
+| vvadd | XCAM | free |
+| multiply | XCAM | free |
+| dhrystone | XCAM | free |
+| spmv | XCAM | free |
+| coremark | XCAM | free |
+| linpack | NCAM | free |
+
+Recommended way of benchmarking:
+
+
+ARC HS4xD NCAM:
+```
+make clean
+make reports
+cat *.rep > arc_hs4xd_ncam.txt
+```
+
+ARC HS44 XCAM:
+```
+make clean
+make reports SIM=xcam CPU=hs4x
+cat *.rep > arc_hs4x_xcam.txt
+```
+
+ARC HS38 XCAM:
+```
+make clean
+make reports SIM=xcam CPU=hs38
+cat *.rep > arc_archs_xcam.txt
+```
+
+ARC EM4 XCAM:
+```
+make clean
+makereports SIM=xcam CPU=em4
+cat *.rep > arc_arcem_xcam.txt
+```
+
+ARC 700 XCAM:
+```
+make clean
+makereports SIM=xcam CPU=arc700
+cat *.rep > arc_arc700_xcam.txt
+```
+
+ARC 625 XCAM:
+```
+make clean
+make reports SIM=xcam CPU=arc625
+cat *.rep > arc_arc625_xcam.txt
+```
+
+For all performance runs, one needs:
+* a valid ARC compiler in path
+* the hostlink library (libhlt.a) for the specific processor
+* MDB
+* NSIM (for NCAM model)
+* A valid XCAM model
