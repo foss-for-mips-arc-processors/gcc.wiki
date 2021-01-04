@@ -1,0 +1,70 @@
+# Size benchmarks
+
+## CSiBE
+
+The CSiBE is GNU GCC's benchmark of choice when profiling for size [GNU](https://gcc.gnu.org/benchmarks/). The [official release ](https://github.com/szeged/csibe/tree/master) doesn't have the ARC configurations. The ARC specific port can be obtained from [here](https://github.com/claziss/csibe)
+
+### Basic usage
+CSiBE provides a simple Python script which can help to do your first measurement. The help screen of the script describes the commonly used features and options. See the available options executing:
+```bash
+$ ./csibe.py --help
+```
+
+The most common usage is to call ```csibe.py``` without any option.
+```bash
+$ ./csibe.py
+```
+This creates a ```build/native/all_results.csv``` results file which contains all the sizes of the generated binaries.
+
+If you would like to embed CSiBE measurement routines to your own build or measurement framework you should first checkout out 'bin/create_sample_project' script. This will help you through to create your own measurement. To create a measurement project that uses a cross-compiler check out the 'bin/create_sample_cross_compile_project' script.
+
+### Synopsys specific configurations
+
+CSiBE is used to track the performance of the fallowing configurations.
+
+| Architecture | Target | Configuration |
+|--------------|--------|---------------|
+| ARC EM       | gcc-arc-em | -Os -mdiv-rem  -mcpu=arcem |
+| ARC EM       | gcc-arc-em4 | -Os -mcpu=em4_dmips |
+| ARC HS       | gcc-arc-hs | -Os -mcpu=archs |
+| ARC HS       | gcc-arc-hs44 | -Os -mcpu=hs4x -mtune=core3 |
+| ARM Cortex A7 | gcc-cortex-a7 | -Os -mcpu=cortex-a7 -mtune=cortex-a7 -mthumb |
+| ARM Cortex R5 | gcc-cortex-r5 | -Os -mcpu=cortex-r5 -mtune=cortex-r5 -mthumb |
+| ARM Cortex M0 | gcc-cortex-m0 | -Os -mcpu=cortex-m0 -mthumb |
+| ARM Cortex M4 | gcc-cortex-m4 | -Os -mcpu=cortex-m4 -mthumb |
+| RISCV         | gcc-riscv | -Os -mtune=size -mdiv -msave-restore |
+
+Recommended way of running CSiBE for ARC configurations:
+
+```
+csibe.py gcc-arc-hs44 gcc-arc-em4 CSiBE-v2.1.1 
+```
+
+Result data is collected into `gcc-arc-em4/all_results.csv` and `gcc-arc-hs44/all_results.csv` files.
+
+Recommended way of running CSiBE for ARM configurations:
+
+```
+csibe.py gcc-cortex-m0 gcc-cortex-m4 gcc-cortex-a7 gcc-cortex-r5 CSiBE-v2.1.1 
+```
+
+Result data is collected into next files:
+
+```
+gcc-cortex-m0/all_results.csv
+gcc-cortex-m4/all_results.csv
+gcc-cortex-a7/all_results.csv
+gcc-cortex-r5/all_results.csv
+```
+
+RISCV configuration is not tracked with CSiBE.
+
+### Links
+
+More info about the project can be found at http://www.csibe.org
+Contact: http://www.sed.inf.u-szeged.hu/
+
+### Licenses
+
+The license of the CSiBE framework can be found in License.txt.
+Open Source projects - under source directory - may have different license conditions. Each of them can be found under its container folder.
