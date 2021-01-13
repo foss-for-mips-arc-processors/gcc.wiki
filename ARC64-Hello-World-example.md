@@ -74,6 +74,12 @@ Executing using MDB:
 mdb -arc64 -run -cl  hello.x
 ```
 
+Executing using nSIM:
+
+```
+nsimdrv -on nsim_isa_enable_timer_0 -on nsim_isa_enable_timer_1 -off invalid_instruction_interrupt -off memory_exception_interrupt -on nsim_download_elf_sections -prop=nsim_isa_family=arc64 -p nsim_isa_div_rem_option=2 -p nsim_isa_mpy_option=3 -p nsim_isa_atomic_option=1 -p nsim_isa_shift_option=0 -p nsim_isa_bitscan_option=0 ./hello.x
+```
+
 ## QEMU
 Compiling for QEMU simulator:
 
