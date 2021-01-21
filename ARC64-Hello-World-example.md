@@ -1,11 +1,6 @@
 # Getting the toolchain
 
-You should have the ARC64 toolchain installed. The fallowing environment variables needs to set and point to your toolchain instalation:
-
-```
-LD_LIBRARY_PATH
-PATH
-```
+You should have the ARC64 toolchain installed. The *PATH* environment variable needs to set and point to your toolchain installation.
 
 A _modulefile_ example can be as fallows:
 
@@ -26,8 +21,6 @@ proc ModulesHelp {} {
 module-whatis         "arc_elf"
 
 set arcinstall <my toolchain install path>
-
-prepend-path LD_LIBRARY_PATH   $arcinstall/lib
 prepend-path PATH              $arcinstall/bin
 
 conflict              arc_elf
@@ -93,6 +86,32 @@ Executing using QEMU:
 qemu-system-arc64 -M arc-sim -cpu arc64 -m 2G -nographic -no-reboot -monitor none -serial stdio -kernel hello.x
 ```
 # Linker scripts
+
+The default script is sufficient for applications starting at address `0x0000000`. The default heap is *20k*, the default stack size *64k*. The default linker script is providing the following heap/stack variables:
+
+```
+__start_heap
+__end_heap
+__stack
+__stack_top
+```
+
+Using _arc64-elf-nm_:
+
+```
+arc64-elf-nm hello.x | grep "_heap"
+```
+
+The output will show the addresses of the heap start and end. The same we can do using stack matching pattern.
+
+Changing the default stack or heap size can be done easily using the following linker commands:
+
+```
+-Wl,--defsym=__HEAP_SIZE=256m -Wl,--defsym=__STACK_SIZE=1024m
+```
+
+which will change the HEAP and the STACK accordingly. N.B. we can use either one, no need to increase stack size if sufficient. However, the programmer needs to make sure the stack and the heap are within the target memory range (he can use *nm* app as shown above).
+
 
 If the default linker script doesn't satisfies the target needs one can use a custom script. Here it is a template:
 
