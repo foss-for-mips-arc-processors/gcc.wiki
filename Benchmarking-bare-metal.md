@@ -4,6 +4,8 @@
 
 The CSiBE is GNU GCC's benchmark of choice when profiling for size [GNU](https://gcc.gnu.org/benchmarks/). The [official release ](https://github.com/szeged/csibe/tree/master) doesn't have the ARC configurations. The ARC specific port can be obtained from [here](https://github.com/claziss/csibe)
 
+_Note, Python2 needs to be used below. On attempt to use Python3 there will be multiple funny issues, don't do that!_
+
 ### Basic usage
 CSiBE provides a simple Python script which can help to do your first measurement. The help screen of the script describes the commonly used features and options. See the available options executing:
 ```bash
