@@ -139,7 +139,7 @@ We use a limited set of [EEMBC](https://www.eembc.org/) benchmarks as follows:
 * viterb00
 * qos
 
-The sources of those one can be found [here](git@gitsnps.internal.synopsys.com:arc_oss/arc-tests.git). 
+The sources of those one can be found [here](https://gitsnps.internal.synopsys.com/arc_oss/arc-tests.git). 
 
 Recommended way of profiling:
 
