@@ -194,6 +194,7 @@ cat *.rep > arc_hs4xd_ncam.txt
 ```
 
 ARC HS44 XCAM:
+Using `hs44_perf_1c` model.
 ```
 make clean
 make reports SIM=xcam CPU=hs4x
@@ -201,6 +202,7 @@ cat *.rep > arc_hs4x_xcam.txt
 ```
 
 ARC HS38 XCAM:
+Using `hs34_perf_1c` model.
 ```
 make clean
 make reports SIM=xcam CPU=hs38
@@ -208,6 +210,7 @@ cat *.rep > arc_archs_xcam.txt
 ```
 
 ARC EM4 XCAM:
+Using `em4_dmips_v3` model.
 ```
 make clean
 makereports SIM=xcam CPU=em4
@@ -215,6 +218,7 @@ cat *.rep > arc_arcem_xcam.txt
 ```
 
 ARC 700 XCAM:
+Using `arc7001 model.
 ```
 make clean
 makereports SIM=xcam CPU=arc700
@@ -222,6 +226,7 @@ cat *.rep > arc_arc700_xcam.txt
 ```
 
 ARC 625 XCAM:
+Using `arc625` model.
 ```
 make clean
 make reports SIM=xcam CPU=arc625
