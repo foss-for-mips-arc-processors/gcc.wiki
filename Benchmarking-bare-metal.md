@@ -93,7 +93,7 @@ Recommended way of profiling:
 ./build_all.py --builddir em --arch arc --chip em --board generic
 ./benchmark_size.py  --builddir em
 
-./build_all.py --builddir rv32imc --arch riscv32 --chip test-size-gcc --board generic
+./build_all.py --builddir rv32imc --arch riscv32 --chip test-size-gcc --board ri5cyverilator
 ./benchmark_size.py  --builddir rv32imc
 
 ./build_all.py --builddir arm --arch arm --chip size-test-gcc --board generic
