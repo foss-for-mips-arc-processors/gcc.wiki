@@ -213,7 +213,7 @@ ARC EM4 XCAM:
 Using `em4_dmips_v3` model.
 ```
 make clean
-makereports SIM=xcam CPU=em4
+make reports SIM=xcam CPU=em4
 cat *.rep > arc_arcem_xcam.txt
 ```
 
@@ -221,7 +221,7 @@ ARC 700 XCAM:
 Using `arc7001 model.
 ```
 make clean
-makereports SIM=xcam CPU=arc700
+make reports SIM=xcam CPU=arc700
 cat *.rep > arc_arc700_xcam.txt
 ```
 
